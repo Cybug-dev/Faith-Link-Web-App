@@ -164,6 +164,7 @@
   --color-text-accent-hover: var(--palette-amber-700); /* card titles on hover (owner: darker, readable) */
   --color-text-accent-on-photo: var(--palette-amber-200); /* light amber on a dark photo scrim */
   --color-text-on-accent: var(--palette-neutral-0); /* white on amber, as the reference. Only ~2.2:1: owner's trial, below WCAG AA */
+  --color-text-on-primary-action: var(--palette-navy-900); /* Readable on the primary button's existing amber gradient. */
 
   /* Borders. Decorative dividers use subtle; anything that defines a control
      (input, checkbox, outlined button) MUST use control (WCAG 1.4.11, 3:1). */

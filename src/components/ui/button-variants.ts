@@ -10,8 +10,8 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Amber gradient with white text, as the onboarding reference (owner's trial).
-        primary: 'bg-(image:--gradient-accent) text-fg-on-accent hover:brightness-105 active:brightness-95',
+        // Navy labels retain contrast across the amber gradient and brightness states.
+        primary: 'bg-(image:--gradient-accent) text-(color:--color-text-on-primary-action) hover:brightness-105 active:brightness-95',
         secondary: 'bg-inverse text-fg-inverse hover:bg-inverse-raised',
         outline:
           'border border-line-control bg-surface text-fg hover:border-line-control-hover hover:bg-subtle',

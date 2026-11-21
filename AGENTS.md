@@ -2,63 +2,108 @@
 
 ## Start here
 
-1. Read [`docs/progress.md`](docs/progress.md) for current state, next work and open questions. Update it when you finish a task.
-2. Follow **Token discipline** below on every task. Edit only what the task asks for. No drive-by refactors or "while I'm here" changes; suggest them instead.
+1. Read [`docs/progress.md`](docs/progress.md) for current state, next work, and open questions. Update it when finishing a task.
+2. Use this file as the authoritative project guidance. `AGENT.md` points here rather than maintaining another rule set.
+3. Explicit task requirements and the owner's latest decisions take precedence over older project guidance. Follow applicable higher-priority instructions throughout.
+
+## Plan, approval, and scope
+
+- Before changing files, inspect only the necessary context and present a short plan: intended result, affected areas, important tradeoffs, and validation.
+- End every plan with **File accounting**: list every file to create, edit, or delete and the exact total, including planning and progress files.
+- Wait for explicit approval before file changes, dependency or skill installation, or commands that change project state. Read-only investigation is allowed before approval. An explicit instruction to carry out the stated work counts as authorization; questions and suggestions alone do not.
+- Present the plan in chat first. After approval, record it in `working.md` before implementation; include this write in the approved file accounting. Do not write an unapproved plan merely to satisfy the logging rule.
+- Build incrementally, section by section and component by component. Complete approved work and checks without asking about every file. Seek renewed approval if scope, dependencies, architecture, or visual direction materially changes.
+- Preserve unrelated work. No drive-by refactors or formatting churn; suggest optional improvements instead.
+- Do not commit, push, deploy, publish, or perform destructive operations without authorization for that action. Hooks execute code and require approval before installation or enabling.
 
 ## Token discipline (mandatory)
 
-Every file read costs tokens. Spend them only on what the current change needs.
+- Locate before reading. For UI work, use [`docs/ui/ui-registry.md`](docs/ui/ui-registry.md) to find components and screens, then search the exact symbol, prop, class, route, or message.
+- Before reading, identify the target file or symbol and why it is needed. Prefer `rg --files` or `fd` for paths, scoped `rg` for text, and `ast-grep` for structural matching when available and appropriate.
+- Read the smallest useful slice. Open a whole file only when small or when the task genuinely touches most of it. Do not reread unchanged files.
+- Search relevant directories and file types first; use literal matching and filename-only results when appropriate. Broaden when evidence requires it, not to get a general feel for the repo.
+- Dependencies, lockfiles, generated output, coverage, and third-party types are excluded from ordinary discovery. When directly relevant, search narrowly rather than dumping their contents.
+- Batch independent read-only lookups; keep dependent operations sequential. Keep command output quiet, preserving failures and summaries.
+- Efficiency must preserve correctness, relevant edge cases, and required verification. Do not add dependencies, scripts, agents, or abstractions solely to appear thorough.
 
-1. **Locate before you read.** Start from an index ([`docs/ui/ui-registry.md`](docs/ui/ui-registry.md) maps every component and screen to its path), then run a targeted search for the exact symbol, prop, class, route or message text you need to change. Never scan directories or open files "to get a feel".
-2. **Read the smallest slice that answers the question.** Use search with a few lines of context, or a line range around the match. Open a whole file only when it is small or the change genuinely touches most of it.
-3. **Read once.** Don't re-read a file you already have unless it changed. Don't re-read to "check" an edit that succeeded.
-4. **Ask the code a precise question.** "Which class sets the input text size?" means one search for `text-` in `input.tsx`, not reading the component and its parents.
-5. **Large or generated files are search-only:** `package-lock.json`, `node_modules/`, build output, coverage, and third-party type definitions.
-6. **Quiet commands.** Pipe test, build and lint output through filters that keep failures and summary lines only.
-7. **Before reading, name the target:** the file, the symbol and why the task needs it. If you can't, search first.
+## Judgement and communication
 
-## UI / UX work
+- Treat owner suggestions as proposals to evaluate. Check assumptions, concrete edge cases, and reasonable alternatives; recommend a better option when evidence supports it.
+- Check the actual project and installed versions before recommending tools or migrations. Do not treat a proposed stack as an approved decision.
+- Respect the owner's informed final decision. Never silently change the goal or expand scope. Ask focused questions when missing information blocks a sound decision; otherwise state reasonable assumptions in the plan.
+- Use plain, natural language while retaining correct technical terms. Briefly explain unfamiliar concepts through examples from FaithLink and their practical effect.
+- Answer questions first with a clear recommendation and reasons, using short sections when useful. Put unresolved decisions in a numbered **Questions** list, one decision per item with a short bold label, plain options, and a recommendation. Number design inconsistencies and suggest fixes. No code in these explanations unless requested.
+- Avoid filler, flattery, exaggerated claims, repetitive summaries, unnecessary jargon, and unsupported certainty. Do not expose private reasoning or claim measured savings without measurements.
+- Progress updates cover findings, decisions, blockers, and the next meaningful step, not every command. Finish implementation tasks with what changed, what was checked, and material limitations. Never claim unperformed tests or browser reviews.
 
-Before any UI/UX or frontend work, read in this order and stop when you have what the task needs:
+## UI / UX context
 
-1. [`frontend-ui-ux-engineering-rules.md`](frontend-ui-ux-engineering-rules.md): mandatory workflow, STOP rule, component and state rules.
-2. [`docs/ui/ui-registry.md`](docs/ui/ui-registry.md): index of tokens, components, and screens. Keep it updated.
-3. [`docs/ui/DESIGN.md`](docs/ui/DESIGN.md): design intent, vocabulary, naming, and product rules the UI must respect.
-4. [`src/styles/tokens.css`](src/styles/tokens.css) and [`typography.css`](src/styles/typography.css): the only source of values. `theme.css` maps them to Tailwind utilities. Never hardcode a colour, size, radius, shadow, or duration.
+Before frontend work, read in this order, stopping when the task has enough context:
 
-**Styling (owner's decision):** new screens and features use plain SCSS: one `.scss` file beside each component, imported by it, `@use '@/styles/mixins' as *;` for breakpoints and helpers. Not CSS modules. **No BEM** (owner, from the home screen on): plain, readable kebab-case class names that are easy to find and edit in devtools (`.focus-card`, `.streak-days`), nested under the component's root class so they don't leak into other screens. Onboarding still uses its older BEM names; don't rename them unless asked. Values still come only from the CSS variables in `tokens.css`. Existing Tailwind screens and the shared `src/components/ui` kit stay on Tailwind; never mix Tailwind utilities and SCSS classes inside one component (passing a class to a shared component's `className` is fine).
+1. [`frontend-ui-ux-engineering-rules.md`](frontend-ui-ux-engineering-rules.md): workflow, component/state rules, and conflict handling.
+2. [`docs/ui/ui-registry.md`](docs/ui/ui-registry.md): component and screen index; keep it updated for UI changes.
+3. [`docs/ui/DESIGN.md`](docs/ui/DESIGN.md): product vocabulary, design intent, and constraints.
+4. Relevant sections of [`src/styles/tokens.css`](src/styles/tokens.css), [`src/styles/typography.css`](src/styles/typography.css), and [`src/styles/theme.css`](src/styles/theme.css).
 
-**Motion (owner's decision):** smooth, restrained transitions that explain a change (screen switches, step changes). Nothing bouncy, looping or childish, nothing that could lag a slow phone. Use `motion/react` with `LazyMotion` + `domAnimation` and `MotionConfig reducedMotion="user"`, only on lazy-loaded routes; CSS transitions for small state changes.
+### Current redesign direction (owner, 2026-11-21)
 
-Stitch screens used as references are listed in [`docs/ui/stitch-sources.md`](docs/ui/stitch-sources.md). Do not generate or edit Stitch screens unless the owner asks.
+- FaithLink is mobile first: design phone layouts intentionally, then adapt for wider screens. Verify small screens, touch controls, long text, missing images, and empty content as relevant.
+- Redesign appearance and improve interactions and user flow while preserving existing features, business rules, permissions, and API contracts. Do not reopen product priorities or add/remove features as a side effect of redesign.
+- The preferred visual reference is [`faithlink-mobile-concept-amber-v1.png`](docs/ui/reference-images/faithlink-mobile-concept-amber-v1.png): illustrated, expressive mobile UI with warm cream, navy, amber, supporting blue, and soft tinted surfaces. Treat its content and exact values as illustrative, not verified requirements.
+- Retain the existing color family as a starting point; refine its application and contrast rather than inventing an unrelated palette. Exact replacement values still need agreement and verification.
+- Stitch boards are historical references, not the current redesign spec. Their index remains [`docs/ui/stitch-sources.md`](docs/ui/stitch-sources.md). Do not generate or edit Stitch screens unless asked.
+- Work component by component, migrating relevant styling and organizing affected files together. A whole-repository rewrite or file move is not implied.
 
-## Working agreements
+### Styling, tokens, and reusable components
 
-- Run commands from this folder (the parent folder has no `package.json`): `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`.
-- Do only what was asked. Anything unknown or optional (a library, a design choice, extra screens) is raised as a question or a suggestion with the reason, not decided silently.
-- **How to ask the owner (owner's preferred format):** answer the question first with a clear recommendation and the reasons, in short sections with headings. Then list what's unclear as a numbered **Questions** list: one decision per item, a short bold label, the options in plain words, and your recommendation. Flag inconsistencies in a design as a numbered list, each with a suggested fix. Plain words, no code in these replies unless asked.
-- **Stitch is the spec (owner, 2026-10-17).** The owner specifies each design and which Stitch screen to follow; the Stitch desktop board is the source of truth and the phone layout is derived from it (the app is mobile-first). Build what the owner specifies, component by component, never a whole screen at once. Only when the owner says to build without constraints may an agent build freely, and then it follows the structure of what's in Stitch while using the existing tokens and typography. Where a Stitch value contradicts the tokens or another design value, stop and ask the owner; record every drop or change in the registry.
-- **Code comments (owner, 2026-10-18):** comment only major, complex or non-obvious code, in one short line that states its essence (the why, not the what). No long explanations, and no comment on every block or line.
-- **Mock data (owner, 2026-10-18):** screens built before their API exists use sample data in a `*-sample-data.ts` file beside the feature. When the API arrives only the contents are swapped; the structure and placement of the UI stay.
-- Features that are visible but not built yet open the shared coming-soon popup (`useComingSoon()` from `src/components/coming-soon/`) instead of navigating to an empty page.
-- Auth runs on Neon Auth through `src/features/auth/auth-client.ts` (pages never import the SDK); tests swap in `src/test/fake-auth-client.ts`.
-- Commit messages are concise but clear to a non-developer: a subject `type: what changed` (types: feat, fix, refactor, style, docs, test, chore), imperative, under ~60 characters; then bullet points, one per core change, each a plain full sentence saying what changed and, where useful, why. Use everyday words; technical terms only when there is no plain alternative. Don't squeeze bullets into clipped fragments. No file lists, no step-by-step narration, no restating the diff. Never add a `Co-Authored-By` or any attribution line.
+- The target styling approach is Tailwind across the app. Existing SCSS stays until its component is migrated; do not bulk-convert untouched screens or rename onboarding's older BEM classes without approval.
+- `tokens.css` owns design values, `typography.css` owns shared type definitions, and `theme.css` maps tokens to Tailwind utilities. Use CSS for this foundation, not a Sass preprocessing layer around Tailwind.
+- Centralize reusable colors, spacing, sizes, borders, radii, shadows, and motion values. Components consume semantic tokens; do not scatter hardcoded values or duplicate them in competing theme systems.
+- Most component styling belongs in Tailwind utilities and central variants. Separate CSS files are for justified custom styling, not a mandatory file beside every component. While maintaining legacy SCSS, use plain kebab-case classes scoped under the component root, no new BEM, and `@use '@/styles/mixins' as *;` for helpers. Avoid mixing SCSS and Tailwind for the same component during migration.
+- Reuse existing buttons, links, fields, containers, cards, overlays, and visual patterns. Inspect variants before creating another component. Controls with the same role share styling and behavior; primary, secondary, and destructive variants are defined centrally.
+- Share code representing the same responsibility; avoid giant configurable components and premature abstractions. Features may use shared foundations; shared foundations must not depend on feature-specific code.
+- Keep feature-specific pages, components, hooks, API access, and data together. Separate presentation, layout, and data responsibilities; use readable names and add subfolders only when they improve navigation.
+- Preserve hover, pressed, focus-visible, disabled, loading, error, and success states where relevant. Keep keyboard operation and readable contrast. Inspect nearby consumers before changing shared interfaces.
+- Keep the selected icon family consistent. shadcn/ui has been recommended, but adopting/installing it is not yet approved; do not overwrite the existing UI kit or assume its setup is complete. Map any approved foundation to FaithLink's tokens and styling rather than shipping defaults.
+- Use imagery, composition, typography, and purposeful interaction to express the approved brand. Do not add generic sections, fabricated testimonials, unnecessary copy, or unapproved decorative patterns.
+
+### Motion and sample data
+
+- Retain the existing motion policy unless explicitly changed: smooth, restrained transitions that explain state or screen changes, no bouncing or decorative loops, and account for reduced motion and slower phones.
+- Use `motion/react` with `LazyMotion` + `domAnimation` and `MotionConfig reducedMotion="user"` on lazy-loaded routes; use CSS transitions for small state changes. Agree on major effects before adding them. Do not add overlapping animation libraries without approval.
+- Use clearly identified sample data in a `*-sample-data.ts` file within the feature when building before its API or previewing the redesign; include intentional empty states. Keep presentation independent of the data source so API integration preserves UI structure. Do not replace working live integrations silently.
+- Visible unbuilt features open the shared coming-soon popup through `useComingSoon()` from `src/components/coming-soon/`, rather than navigating to empty pages.
+- Do not invent personal details, credentials, social links, or factual claims. Use supplied information or clearly identified placeholders.
+
+## Skills
+
+- Check available skill names and descriptions. Use relevant installed skills when they materially help, reading their instructions before applying them.
+- Use brainstorming for unresolved creative decisions, design skills for visual direction and critique, and planning skills for approved multi-step work. Do not repeatedly reopen settled decisions or substitute endless planning for agreed action.
+- Load skills and references selectively. Do not load every skill, duplicate guidance, invent sources or installation commands, or claim an unavailable skill was used.
+- Taste, Emil Kowalski, and Humanizer are examples only: use them only if actually installed and relevant. Humanizer is not required for ordinary communication.
+- Project requirements and approved design direction govern conflicts with skill advice, subject to higher-priority instructions. Explain material conflicts instead of silently switching direction. Skill installation and updates require approval.
+
+## Implementation and verification
+
+- Run commands from this project folder; the parent has no `package.json`. Available checks: `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`; use `npm run dev` when needed for browser verification.
+- Make focused changes for the approved task. Handle errors and empty states in proportion to the feature and preserve working behavior.
+- Run the narrowest meaningful checks first, then applicable required checks. Expand only when failures, new changes, or unresolved concerns justify it; avoid repeating passing checks unnecessarily.
+- For UI changes, inspect the rendered result with available browser tools when practical, including relevant phone and desktop layouts. State when visual inspection was unavailable.
+- After UI changes, run `react-reviewer` and `a11y-architect`; also run `typescript-reviewer` for non-trivial `.ts`/`.tsx` changes.
+- Review the final diff for accidental edits, duplicate components, inconsistent values, and unrelated changes. Keep progress notes and the UI registry current within approved scope.
+- Comments explain only major, complex, or non-obvious code in one short line stating why. No narration of every block.
+- Auth runs through `src/features/auth/auth-client.ts`; pages never import the SDK. Tests use `src/test/fake-auth-client.ts`.
+
+## Commits
+
+Only commit when authorized. Use a concise everyday subject `type: what changed`, imperative and under about 60 characters. Types: feat, fix, refactor, style, docs, test, chore. Follow with plain full-sentence bullets describing core changes and useful reasons. No file lists, step-by-step narration, clipped fragments, restating the diff, or attribution/Co-Authored-By lines.
 
 ## ECC (Everything Claude Code)
 
-ECC is installed project-locally under `.claude/`:
-
-- `.claude/rules/ecc/{common,typescript,react,web}/`: coding, testing, security, and design rules. `web/` and `react/` load only for matching files.
-- `.claude/agents/`: `react-reviewer`, `a11y-architect`, `typescript-reviewer`, `code-reviewer`, `react-build-resolver`, `performance-optimizer`, `security-reviewer`, `e2e-runner`, `tdd-guide`, `planner`, `architect`, `silent-failure-hunter`, `code-simplifier`, `refactor-cleaner`.
-- `.claude/skills/`: `frontend-design-direction`, `frontend-a11y`, `accessibility`, `design-system`, `frontend-patterns`, `react-patterns`, `react-performance`, `react-testing`.
-
-ECC rule text calls agents `ecc:planner`, `ecc:code-reviewer`, etc. (plugin namespace). Here they are installed project-locally, so invoke them by bare name (`planner`, `code-reviewer`).
-
-Not installed on purpose: ECC hooks (they execute code; add only with approval) and non-web agents/languages.
-
-**Precedence:** explicit task + product rules, then this repo's UI rules (`frontend-ui-ux-engineering-rules.md`, `docs/ui/DESIGN.md`), then ECC. Known overlap, resolved here so agents don't flip-flop:
-
-- ECC `web/design-quality.md` asks for depth, layering, motion, or texture. FaithLink is calm and restrained: depth comes from the soft `shadow-raised` on inputs, white buttons, tabs and cards (see `DESIGN.md`). Owner-approved since the onboarding design: a warm cream canvas, soft amber glow and tilted shapes behind illustrations (`--color-deco-*`), and restrained transitions (see Motion above). Still no decoration on working screens such as forms, and no looping or bouncing motion.
-- ECC's "avoid a default shadcn look" still applies: shadcn components are restyled to the tokens, never shipped with their defaults.
-
-After any UI change, run `react-reviewer` and `a11y-architect`; run `typescript-reviewer` for non-trivial `.ts`/`.tsx`.
+- Rules: `.claude/rules/ecc/{common,typescript,react,web}/`; React/web rules apply to matching files.
+- Agents: `.claude/agents/` contains `react-reviewer`, `a11y-architect`, `typescript-reviewer`, `code-reviewer`, `react-build-resolver`, `performance-optimizer`, `security-reviewer`, `e2e-runner`, `tdd-guide`, `planner`, `architect`, `silent-failure-hunter`, `code-simplifier`, and `refactor-cleaner`.
+- Skills: `.claude/skills/` contains `frontend-design-direction`, `frontend-a11y`, `accessibility`, `design-system`, `frontend-patterns`, `react-patterns`, `react-performance`, and `react-testing`.
+- ECC's `ecc:planner` and similar names refer to these locally installed agents; invoke them by bare name.
+- ECC hooks and non-web agents/languages are deliberately not installed. Do not add them without approval.
+- Precedence: explicit task and product rules, this file's latest owner decisions, applicable repository UI rules/design documents, then ECC. Where old documents still prescribe SCSS-only styling or Stitch-first layouts, the migration direction above takes precedence; do not rewrite those documents outside an approved task.
+- FaithLink's approved reference governs visual expression. Soft raised surfaces and warmth are intentional; keep forms clear and avoid decorative loops. ECC's instruction to avoid a default shadcn appearance means adapting approved components to FaithLink's design system.

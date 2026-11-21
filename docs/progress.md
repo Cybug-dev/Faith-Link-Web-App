@@ -6,6 +6,8 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 ## Done
 
+- Primary Button retains its amber gradient with a dedicated navy label token (2026-11-21); minimum calculated contrast 4.89:1 default, 5.20:1 hover, 4.58:1 pressed. Four Button tests, source lint, standalone Vite build, and React/a11y reviews passed; browser inspection unavailable. Full typecheck/build blocked by existing tsconfig baseUrl (TS5102); whole-project lint blocked by skill scripts. Other on-accent consumers remain unchanged.
+- Consolidated AGENT.md into AGENTS.md without duplicate rule sets; clarified approval and working.md logging, mobile-first Tailwind migration, and the preferred illustrated reference; AGENT.md now points to the authoritative file (2026-11-21).
 - FaithLink browser icon now uses a project-unique URL so its cached favicon cannot collide with another local app using the generic `/favicon.svg` path.
 - Token system, typography and Tailwind v4 theme (`src/styles/`).
 - UI kit: Button, Input, PasswordInput, FormField, Alert, Checkbox, OrDivider, OtpInput, Logo, GoogleIcon.
@@ -75,3 +77,7 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 - **Input focus contrast:** the amber focus ring is ~2:1 (WCAG wants 3:1). Keep it, or use a darker amber ring?
 - **Resend cooldown:** 30s is assumed, not in the backend contract.
 - **Content:** hero photos are AI placeholders. KJV chosen; if the app will serve UK users, confirm its Crown patent terms.
+
+- Design exploration (2026-11-21): generated mobile Home, Lessons and Church concept saved in docs/ui/reference-images/faithlink-mobile-concept-amber-v1.png; inspiration only, not approved for implementation. Owner prefers expressive illustrated mobile UI; Stitch set aside; redesign and Tailwind migration remain in planning.
+- Design exploration (2026-11-21): second mobile concept uses photo-led cards and warm amber surfaces, inspired by the first four references; saved as docs/ui/reference-images/faithlink-mobile-concept-photo-v2.png, awaiting owner feedback.
+- Source-control checkpoint (2026-11-21): owner authorized committing all pending changes, including skills, references, configuration and workspace removal; existing build/lint limitations remain documented; no push requested.

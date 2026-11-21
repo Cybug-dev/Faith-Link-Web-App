@@ -4,7 +4,7 @@ Intent and conventions. **Values live in code**: `src/styles/tokens.css` and `ty
 
 ## Direction
 
-Barely warm, almost-white canvas, deep navy ink, one amber accent (orange gradient on primary buttons, white label). Colours follow the owner's onboarding reference as a trial. Amber marks the primary action and the current place; it is never body text. Flat and calm: hierarchy comes from type size, weight and spacing before boxes or shadow. Scripture is the one expressive moment (see Imagery). Many users are teenagers: nothing that pressures or ranks people.
+Barely warm, almost-white canvas, deep navy ink, one amber accent (orange gradient on primary buttons, navy label). The approved first color refinement retains the palette while improving primary-button readability. The illustrated mobile concept in `reference-images/faithlink-mobile-concept-amber-v1.png` guides the upcoming redesign; its exact values and sample content are not requirements. Amber marks the primary action and the current place; it is never body text. Many users are teenagers: nothing that pressures or ranks people.
 
 ## Color
 
@@ -15,6 +15,7 @@ Use semantic tokens (`--color-*`), never `--palette-*` or hex, in components. Ta
 | Canvas / surface | `--color-bg-canvas` / `-surface` | `#FDF9F3` / `#FFFFFF` |
 | Text / secondary / muted | `--color-text-primary` / `-secondary` / `-muted` | `#14213D` (navy) / `#4F5864` / `#5F6B78` |
 | Accent fill, gradient, label on it | `--color-accent-bg`, `--gradient-accent`, `--color-text-on-accent` | `#F39C2B`, `#DA8826` → `#F39C2B`, white |
+| Primary Button label | `--color-text-on-primary-action` | `#1B2B5A` (navy); separate from other on-accent text |
 | Links, focus ring | `--color-text-accent`, `--color-focus-ring` | `#C27419` (orange; owner removed the dark brown) |
 | Dark surface / raised on it / divider on it | `--color-bg-inverse` / `-inverse-raised` / `--color-border-inverse` | `#1A1F28` / `#2A303B` / `#363D4A` (the "night" of the Stitch desktop sidebar and quiz screen) |
 | Text on dark / muted on dark | `--color-text-inverse` / `-inverse-muted` | `#FBF9F5` / `#CFC9BD` |
@@ -22,7 +23,7 @@ Use semantic tokens (`--color-*`), never `--palette-*` or hex, in components. Ta
 | Status | `--color-{danger,success,warning,info}-{bg,border,text}` | see tokens.css |
 
 - Amber on canvas is 1.9:1: use it as a fill only, and never as the only signal of focus, selection or state.
-- Owner's trial, below WCAG AA: white on the amber button (~2.2:1) and orange links (~3.3:1). Revisit before launch.
+- Primary Button labels now use navy on the existing amber gradient (minimum 4.89:1 at its endpoints before state filters). Other consumers of white on amber (~2.2:1), and orange links (~3.3:1), remain to be refined; this change does not recolor them.
 - Anything that defines a control (input, checkbox, outlined button) uses the control border, not the divider colour.
 - Status is icon + words, never colour alone.
 - Light theme only for now. **Dark mode is planned (owner, 2026-10-17):** night (`--palette-night-*`) is its base colour. Navy is for text only; every dark surface uses night.

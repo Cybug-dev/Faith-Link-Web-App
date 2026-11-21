@@ -29,7 +29,7 @@ Keep entries one line each. Paths are repo-relative. Intent and conventions: [`D
 
 | Decision          | Value |
 |-------------------|-------|
-| Accent            | Amber `#F39C2B`; primary buttons use `--gradient-accent` with white text; orange `#C27419` for links and focus (no brown anywhere, owner) |
+| Accent            | Amber `#F39C2B`; shared primary buttons use `--gradient-accent` with navy `--color-text-on-primary-action` (owner, 2026-11-21); other on-accent consumers remain unchanged; orange `#C27419` for links and focus (no brown anywhere, owner) |
 | Ink / canvas      | Navy `#1B2B5A` text only; every dark surface (sidebar, logo tile, focus/streak/quiz cards, secondary button) is night `#1A1F28` with `#2A303B` raised, from the Stitch desktop sidebar and quiz screen (owner, 2026-10-17). Canvas `#FDF9F3` (almost white, app-wide) |
 | Radius            | 4 (checkbox) / 8 (small tags) / 12 (`--round-tile`: date, icon and badge tiles, small in-card buttons) / 16 (cards, banners, photos, code boxes) / 24 (large illustration cards and photos) / full (buttons, inputs, tabs, chips) |
 | Elevation         | Cards: 1px `--color-border-card` + faint `--elevation-card` (base component, owner 2026-10-18); soft `shadow-raised` on inputs, white buttons, tabs and on card hover; popover and modal for floating things |
@@ -47,7 +47,7 @@ Use the semantic names; never `--palette-*` in components. Full values in `token
 | Group | Tokens |
 |-------|--------|
 | Background | `--color-bg-canvas` `-surface` `-subtle` `-muted` `-inverse` `-inverse-raised` `-scrim` `-scrim-photo` `-glass`; decorative only: `--color-deco-glow` `--color-deco-shape` |
-| Text | `--color-text-primary` `-secondary` `-muted` `-placeholder` `-disabled` `-inverse` `-accent` `-on-accent` |
+| Text | `--color-text-primary` `-secondary` `-muted` `-placeholder` `-disabled` `-inverse` `-accent` `-on-accent` `-on-primary-action` |
 | Border | `--color-border-subtle` `-control` `-control-hover`; cards: `--color-border-card` `-row` `-soft`; `--color-bg-row-hover` `--color-bg-soft` `-soft-hover` |
 | Tones | `--gradient-photo-right`, `--gradient-accent-overlay` (photo scrims); `--color-tone-{amber,green,blue,purple,teal}-{bg,border,solid}`, `-dot` (amber, green, blue, purple), `-text` (amber, green, blue); `--gradient-date-accent` `-quiet` |
 | Accent | `--color-accent-bg` `-bg-hover` `-bg-active` `-subtle-bg` `-subtle-text` `-border`; `--color-focus-ring` |
@@ -67,7 +67,7 @@ Role classes and base rules are in Tailwind layers, so utilities (`text-fg-secon
 
 | Component | Path | Variants / notes |
 |-----------|------|------------------|
-| Button | `src/components/ui/button.tsx` (+ `button-variants.ts`, also used to style router Links as buttons) | primary (amber gradient, white text), secondary, outline, surface, ghost, text (plain ink, e.g. Skip), danger, solid (flat amber, ink text: in-card Join), soft (warm grey + hairline: in-card View); xs (32px, 12px corners, in-card rows)/sm/md/lg/icon (round 48px, needs aria-label); `loading` (spinner, aria-busy, blocks repeat submits) |
+| Button | `src/components/ui/button.tsx` (+ `button-variants.ts`, also used to style router Links as buttons) | primary (existing amber gradient, navy label via `--color-text-on-primary-action`, owner 2026-11-21; hover/pressed brightness retained), secondary, outline, surface, ghost, text (plain ink, e.g. Skip), danger, solid (flat amber, ink text: in-card Join), soft (warm grey + hairline: in-card View); xs (32px, 12px corners, in-card rows)/sm/md/lg/icon (round 48px, needs aria-label); `loading` (spinner, aria-busy, blocks repeat submits) |
 | Input | `src/components/ui/input.tsx` | 52px white pill + soft shadow, **no border** (owner); 14px text, 16px on iOS (stops Safari zoom, `global.css`); focus = amber ring + icon turns dark amber; error = red ring via `aria-invalid`; `startIcon`, `endAdornment` |
 | Select | `src/components/ui/select.tsx` | native `<select>` drawn like Input (52px white pill, soft shadow, no border, amber focus ring) + lucide ChevronDown; phones get their own picker. First used for the Bible Learning topic filter |
 | PasswordInput | `src/components/ui/password-input.tsx` | show/hide toggle (44px hit area); icon shows state: slashed eye = hidden, open eye = visible |
