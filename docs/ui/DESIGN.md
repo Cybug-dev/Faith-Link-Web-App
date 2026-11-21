@@ -32,9 +32,16 @@ Use semantic tokens (`--color-*`), never `--palette-*` or hex, in components. Ta
 
 ## Typography
 
+Foundation approved 2026-11-21: keep Plus Jakarta Sans; body 14–16px, metadata 12px, section headings 18–24px, page/display headings 24–36px. Existing responsive heading roles remain authoritative. Use `text-control` for 14px semibold controls and `text-metadata` for 12px regular metadata; smaller legacy type tokens remain only for gradual migration.
+
 One family, Plus Jakarta Sans (one exception: the handwritten Caveat for the onboarding line "People. Growth. Purpose.", `--font-family-script`, never for UI text); weights 400/600/700; sizes 12 14 16 18 20 24 30 36. Use the role classes in `typography.css` (`text-headline-lg`, `text-body-md`, `text-label-md`, `text-scripture`…) instead of raw sizes. **Sentence case everywhere**: no ALL CAPS labels, no uppercase dividers. Never single out one word of a headline.
 
 ## Shape, elevation, spacing, motion
+
+- Shared foundation (2026-11-21): 4px spacing unit; `--space-card` 16px, `--space-section` 24px, `--space-control-inline` 24px. Controls use `--round-control` (pill); new cards/dialogs use `--round-card`/`--round-dialog` (24px), with 16px available for nested surfaces. Legacy corners stay until each component migrates.
+- Borders use the existing 1px border token and distinct divider/control colors. Elevation roles: card at rest, raised controls, popover, modal. Standard Tailwind shadow names map to those same tokens rather than adding values.
+- shadcn/ui uses the existing base-nova configuration and Base UI primitives. Standard CSS variables (`--primary`, `--background`, etc.) alias FaithLink's values; `theme.css` exposes both standard and legacy utility names. The existing clsx-based `cn` helper is retained; use component variants instead of relying on conflicting class overrides.
+- Shared Button now uses Base UI with its existing variants, loading state and native form behavior. Compact sizes have 44px touch heights below desktop; md remains 48px and lg 56px. The primary variant keeps the amber gradient/navy label, gains soft depth, and uses the navy focus ring. Existing screens migrate individually; this foundation does not redesign them all at once.
 
 - Radius: 8 (checkbox, small tags), 16 (cards, banners, photos, code boxes), 24 (`--round-lg`, large illustration cards and photos), full (buttons, inputs, chips, tabs, avatars).
 - Soft `shadow-raised` on inputs, white buttons, tabs and cards, as in the Stitch auth screens; popover and modal shadows for floating things.

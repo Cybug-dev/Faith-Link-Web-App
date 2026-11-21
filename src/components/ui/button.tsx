@@ -1,4 +1,5 @@
 import type { VariantProps } from 'class-variance-authority'
+import { Button as ButtonPrimitive } from '@base-ui/react/button'
 import { LoaderCircle } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/cn'
@@ -21,7 +22,10 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button
+    <ButtonPrimitive
+      data-slot="button"
+      data-variant={variant ?? 'primary'}
+      data-size={size ?? 'md'}
       type={type}
       className={cn(buttonVariants({ variant, size }), className)}
       disabled={disabled || loading}
@@ -30,6 +34,6 @@ export function Button({
     >
       {loading && <LoaderCircle aria-hidden className="size-5 animate-spin" />}
       {children}
-    </button>
+    </ButtonPrimitive>
   )
 }

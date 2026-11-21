@@ -1,13 +1,23 @@
 # Progress
 
-Current state of the project, so any agent can pick up where the last one stopped. Keep entries one line each. Update at the end of every task: move finished work to **Done**, add new work to **Next**, add or resolve **Open questions**.
+Single record for approved plans, current state, completed work, next steps, and open questions. Keep entries concise. Record approved plans here before implementation, then summarize the outcome under **Done**; do not maintain a separate working log.
 
 UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`](ui/ui-registry.md); don't duplicate it here.
 
+## Approved plan
+
+- 2026-11-21: owner authorized shadcn adoption and shared foundation values. Integrate existing base-nova setup with @base-ui/react and tw-animate-css; map standard theme names to existing tokens, establish reusable typography/spacing/shape/border/elevation roles, and adapt Button without changing feature behavior. Repair the utils alias and removed TypeScript baseUrl option. File accounting (15): AGENTS.md, components.json, package.json, package-lock.json, tsconfig.app.json, src/index.css, src/styles/tokens.css, src/styles/typography.css, src/styles/theme.css, src/components/ui/button.tsx, src/components/ui/button-variants.ts, src/components/ui/button.test.tsx, docs/ui/DESIGN.md, docs/ui/ui-registry.md, docs/progress.md. Validate Button keyboard/form/loading behavior, typecheck, lint/build/tests and React/a11y/TypeScript reviews; browser inspection if available. No commit.
+- 2026-11-21: owner approved consolidating records in this file; preserve useful working-log details, update agent instructions, and remove the duplicate log. File accounting: edit AGENTS.md and docs/progress.md; delete working.md (3 files total). Validate the diff and references; no application tests needed for documentation-only changes. No commit authorized.
+
 ## Done
 
+- Foundation checkpoint (2026-11-21): owner authorized committing the shared token foundation, shadcn/Base UI Button integration, TypeScript setup fix and single-record cleanup before continuing component revamps. All 159 tests, typecheck, source lint, production build and required reviews passed; browser inspection remains blocked as documented. Commit includes all 16 pending paths; no push.
+- shadcn foundation (2026-11-21): adopted base-nova/Base UI, installed @base-ui/react and tw-animate-css, corrected the utils alias, mapped standard theme names to existing tokens, and established shared text/spacing/corner/border/shadow roles. Button preserves its API and gains 44px compact phone targets and navy focus styling; no feature logic changed. Removed TS7's unsupported baseUrl option. All 159 tests passed with two workers after one timing failure in the first full run; isolated rerun also passed. Typecheck, source lint, production build and React/a11y/TypeScript reviews passed; generated token utilities verified. Full-project lint retains known skill-script findings. npm reported 9 dependency audit findings; no automatic upgrades attempted.
+- Dev import error resolved (2026-11-21): the pre-install Vite process returned HTTP 500 for the new Base UI import despite a valid installed package; restarted this project's dev server with --force. Button source and optimized Base UI module now both return HTTP 200 at localhost:5173. Visual inspection remains pending: automatic approval review rejected the headless Edge launch as blocked by policy. No commit.
+- Single-record cleanup (2026-11-21): consolidated approved plans and outcomes here, preserved the useful working-log details, updated AGENTS.md, and removed working.md; documentation diff and references checked, no application changes or commit.
+- Source-control checkpoint completed: d8a557d (`chore: prepare the mobile UI redesign`) committed all 90 pending paths on 2026-11-21; working tree was clean afterward and nothing was pushed. Targeted key/token scan found no matches; staged whitespace findings were confined to supplied skill references, preserved as-is.
 - Primary Button retains its amber gradient with a dedicated navy label token (2026-11-21); minimum calculated contrast 4.89:1 default, 5.20:1 hover, 4.58:1 pressed. Four Button tests, source lint, standalone Vite build, and React/a11y reviews passed; browser inspection unavailable. Full typecheck/build blocked by existing tsconfig baseUrl (TS5102); whole-project lint blocked by skill scripts. Other on-accent consumers remain unchanged.
-- Consolidated AGENT.md into AGENTS.md without duplicate rule sets; clarified approval and working.md logging, mobile-first Tailwind migration, and the preferred illustrated reference; AGENT.md now points to the authoritative file (2026-11-21).
+- Consolidated AGENT.md into AGENTS.md without duplicate rule sets; clarified approval and plan logging, mobile-first Tailwind migration, and the preferred illustrated reference; AGENT.md now points to the authoritative file (2026-11-21). Documentation checks passed; no application tests needed.
 - FaithLink browser icon now uses a project-unique URL so its cached favicon cannot collide with another local app using the generic `/favicon.svg` path.
 - Token system, typography and Tailwind v4 theme (`src/styles/`).
 - UI kit: Button, Input, PasswordInput, FormField, Alert, Checkbox, OrDivider, OtpInput, Logo, GoogleIcon.
@@ -54,7 +64,7 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 ## Next
 
-- Next components, one at a time: phone bottom nav plan (match sidebar?), then the home sections against the Stitch desktop board.
+- Next shared components, one at a time: Input/form controls, then card/container patterns and navigation, using the approved illustrated mobile concept and the shared shadcn foundation; migrate affected SCSS and file ownership with each component.
 - Sidebar art: replace the SVG stand-in if the owner supplies the image.
 - Pages linked from the shell and home: Lessons, Quizzes, Activities, Progress, My church, Achievements, Settings; behaviour for the church switcher, bell, avatar menu, search and Join.
 - Home: swap sample data for the API (and WebSocket updates); loading skeleton and error state once data is fetched.
@@ -80,4 +90,3 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 - Design exploration (2026-11-21): generated mobile Home, Lessons and Church concept saved in docs/ui/reference-images/faithlink-mobile-concept-amber-v1.png; inspiration only, not approved for implementation. Owner prefers expressive illustrated mobile UI; Stitch set aside; redesign and Tailwind migration remain in planning.
 - Design exploration (2026-11-21): second mobile concept uses photo-led cards and warm amber surfaces, inspired by the first four references; saved as docs/ui/reference-images/faithlink-mobile-concept-photo-v2.png, awaiting owner feedback.
-- Source-control checkpoint (2026-11-21): owner authorized committing all pending changes, including skills, references, configuration and workspace removal; existing build/lint limitations remain documented; no push requested.

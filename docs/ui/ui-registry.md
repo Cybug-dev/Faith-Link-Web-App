@@ -15,9 +15,9 @@ Keep entries one line each. Paths are repo-relative. Intent and conventions: [`D
 | Framework          | Vite 8 + React 19 + TypeScript 7 (strict) |
 | Routing            | React Router 8, route table in `src/app/router.tsx` (shared with tests) |
 | Forms              | react-hook-form + zod (`@hookform/resolvers`); validate on submit only (no warnings on leaving a field), then on change |
-| Styling system     | Tailwind CSS v4 via `@tailwindcss/vite` for the auth screens and the `ui` kit; **plain SCSS** (`sass-embedded`, one file per component) for new screens from onboarding on (owner). Class names: plain kebab-case nested under the component's root class, **no BEM** from the home screen on (owner); onboarding keeps its older BEM names. Both read the CSS variables in `tokens.css`; `theme.css` wipes Tailwind's default scales; SCSS helpers in `src/styles/_mixins.scss` |
+| Styling system     | Tailwind CSS v4 via `@tailwindcss/vite` is the target across the app (owner, 2026-11-21). Existing SCSS stays until each component migrates; custom CSS only where justified. All styles consume `tokens.css` and `typography.css`; `theme.css` exposes the approved utilities. Legacy SCSS helpers remain in `src/styles/_mixins.scss`; no bulk conversion or BEM renaming. |
 | Motion             | `motion` (`motion/react`, LazyMotion + domAnimation) on lazy-loaded routes only (onboarding; signed-in page switches via `PageTransition` in the app shell: old page fades out, new one fades in with an 8px rise); reduced motion respected |
-| Components         | shadcn-style (cva + clsx), hand-built on the tokens. The shadcn CLI is not initialised on purpose: it would overwrite the token theme. |
+| Components         | shadcn/ui base-nova adopted with Base UI primitives, CVA variants and the existing clsx helper. `components.json` targets the existing UI directory and token-based CSS entry. Add/adapt individual components; never bulk-overwrite the theme or existing APIs. |
 | Icon set           | Lucide (`lucide-react`), 20px default |
 | Fonts              | Plus Jakarta Sans variable, self-hosted via `@fontsource-variable/plus-jakarta-sans`; Caveat variable (`@fontsource-variable/caveat`) for one onboarding line, loaded only there |
 | OTP input          | `input-otp` (one real input drawn as boxes) |
@@ -65,9 +65,13 @@ Role classes and base rules are in Tailwind layers, so utilities (`text-fg-secon
 
 ## Components
 
+Foundation approved 2026-11-21: shadcn/ui base-nova with Base UI, configured in `components.json`; its utils alias points to `src/lib/cn.ts`. CSS variables in `tokens.css` alias the existing palette to shadcn's standard names; `theme.css` exposes standard utility names without removing legacy ones. `tw-animate-css` supplies component animations, with the existing reduced-motion policy retained.
+
+Shared roles: 4px spacing unit, 16px card padding, 24px section gaps and control inline padding; pill control corners, 24px new card/dialog corners, 16px nested surfaces; existing divider/control borders and card/raised/popover/modal shadows. Typography: Plus Jakarta Sans, body 14–16px, metadata 12px, headings 18–36px; `text-control` and `text-metadata` live in `typography.css`. Legacy sizes stay available during component migration.
+
 | Component | Path | Variants / notes |
 |-----------|------|------------------|
-| Button | `src/components/ui/button.tsx` (+ `button-variants.ts`, also used to style router Links as buttons) | primary (existing amber gradient, navy label via `--color-text-on-primary-action`, owner 2026-11-21; hover/pressed brightness retained), secondary, outline, surface, ghost, text (plain ink, e.g. Skip), danger, solid (flat amber, ink text: in-card Join), soft (warm grey + hairline: in-card View); xs (32px, 12px corners, in-card rows)/sm/md/lg/icon (round 48px, needs aria-label); `loading` (spinner, aria-busy, blocks repeat submits) |
+| Button | `src/components/ui/button.tsx` (+ `button-variants.ts`, also used to style router Links as buttons) | shadcn Base UI primitive adapted to the existing API; `data-slot="button"`. primary (amber gradient, navy label via `text-primary-foreground`, soft raised shadow), secondary, outline, surface, ghost, text, danger, solid, soft retained. Navy keyboard outline. xs/sm: 44px below desktop, 32px/36px on desktop; md 48px, lg 56px, icon 48px. `text-control` defaults to 14px semibold; `loading` retains spinner, aria-busy and disabled protection. |
 | Input | `src/components/ui/input.tsx` | 52px white pill + soft shadow, **no border** (owner); 14px text, 16px on iOS (stops Safari zoom, `global.css`); focus = amber ring + icon turns dark amber; error = red ring via `aria-invalid`; `startIcon`, `endAdornment` |
 | Select | `src/components/ui/select.tsx` | native `<select>` drawn like Input (52px white pill, soft shadow, no border, amber focus ring) + lucide ChevronDown; phones get their own picker. First used for the Bible Learning topic filter |
 | PasswordInput | `src/components/ui/password-input.tsx` | show/hide toggle (44px hit area); icon shows state: slashed eye = hidden, open eye = visible |

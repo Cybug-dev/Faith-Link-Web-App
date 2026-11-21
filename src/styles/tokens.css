@@ -355,6 +355,9 @@
 
   --page-margin: var(--space-3); /* phones (owner: slimmer so components breathe); steps up at the breakpoints below */
   --gutter: var(--space-4);
+  --space-card: var(--space-4);
+  --space-section: var(--space-6);
+  --space-control-inline: var(--space-6);
 
   /* ── 4. Shape ────────────────────────────────────────────────────── */
   /* Three radii only. Buttons, chips, tabs, avatars = full. Inputs, cards,
@@ -367,6 +370,9 @@
   --round-md: 1rem; /* 16 */
   --round-lg: 1.5rem; /* 24 — large illustration cards and photos (onboarding design) */
   --round-full: 9999px;
+  --round-control: var(--round-full);
+  --round-card: var(--round-lg);
+  --round-dialog: var(--round-lg);
 
   --border-width: 1px;
   --accent-rule-width: 0.25rem; /* 4 — the amber rule beside scripture */
@@ -443,6 +449,28 @@
   --z-overlay: 1200;
   --z-modal: 1300;
   --z-toast: 1400;
+
+  /* shadcn names alias FaithLink tokens so there is only one source of values. */
+  --background: var(--color-bg-canvas);
+  --foreground: var(--color-text-primary);
+  --card: var(--color-bg-surface);
+  --card-foreground: var(--color-text-primary);
+  --popover: var(--color-bg-surface);
+  --popover-foreground: var(--color-text-primary);
+  --primary: var(--color-accent-bg);
+  --primary-foreground: var(--color-text-on-primary-action);
+  --secondary: var(--color-bg-soft);
+  --secondary-foreground: var(--color-text-primary);
+  --muted: var(--color-bg-muted);
+  --muted-foreground: var(--color-text-muted);
+  --accent: var(--color-accent-bg);
+  --accent-foreground: var(--color-text-on-primary-action);
+  --destructive: var(--color-danger-solid);
+  --destructive-foreground: var(--color-text-inverse);
+  --border: var(--color-border-subtle);
+  --input: var(--color-border-control);
+  --ring: var(--color-text-primary);
+  --radius: var(--round-md);
 }
 
 @media (min-width: 37.5rem) {

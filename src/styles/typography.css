@@ -1,17 +1,15 @@
 /*
- * FaithLink typography — one family, three weights, one scale.
+ * FaithLink typography — shared reading, heading, metadata, and control roles.
  *
  * Family: Plus Jakarta Sans for everything, scripture included. Scripture gets
  * its character from size, leading and the accent rule (see .text-scripture),
  * not from a second typeface.
- * Weights: 400 / 600 / 700 only.
- * Sizes: 12 14 16 18 20 24 30 36 — nothing off this list.
+ * Core weights: 400 / 600 / 700; 800 is reserved for display emphasis.
+ * Core sizes: 12 14 16 18 20 24 30 36. Smaller legacy sizes remain during migration.
  * Case: sentence case everywhere. No text-transform: uppercase, no tracked
  * all-caps labels (verse references included: "1 Timothy 4:12").
  *
- * Font loading is decided at scaffold time (self-host @fontsource-variable/
- * plus-jakarta-sans — needs dependency approval). Until then the fallback
- * stack applies, which is why metrics below are set explicitly.
+ * Plus Jakarta Sans is self-hosted through the installed font package.
  */
 
 :root {
@@ -67,6 +65,11 @@
   --role-headline-lg-lh: var(--type-2xl-lh);
   --role-headline-md-size: var(--type-xl);
   --role-headline-md-lh: var(--type-xl-lh);
+
+  --type-control: var(--type-sm);
+  --type-control-lh: var(--type-sm-lh);
+  --type-metadata: var(--type-xs);
+  --type-metadata-lh: var(--type-xs-lh);
 }
 
 @media (min-width: 37.5rem) {
@@ -88,6 +91,16 @@
 /* Layered so Tailwind utilities (e.g. text-fg-secondary) can always override a role
  * class's colour. Unlayered CSS would beat them regardless of specificity. */
 @layer components {
+  .text-control {
+    font-size: var(--type-control);
+    line-height: var(--type-control-lh);
+    font-weight: var(--weight-semibold);
+  }
+  .text-metadata {
+    font-size: var(--type-metadata);
+    line-height: var(--type-metadata-lh);
+    font-weight: var(--weight-regular);
+  }
   .text-display {
     font-size: var(--role-display-size);
     line-height: var(--role-display-lh);

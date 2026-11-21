@@ -2,7 +2,7 @@
 
 ## Start here
 
-1. Read [`docs/progress.md`](docs/progress.md) for current state, next work, and open questions. Update it when finishing a task.
+1. Read [`docs/progress.md`](docs/progress.md), the single record for approved plans, completed work, next steps, and open questions. Update it when finishing a task; do not maintain a separate working log.
 2. Use this file as the authoritative project guidance. `AGENT.md` points here rather than maintaining another rule set.
 3. Explicit task requirements and the owner's latest decisions take precedence over older project guidance. Follow applicable higher-priority instructions throughout.
 
@@ -11,7 +11,7 @@
 - Before changing files, inspect only the necessary context and present a short plan: intended result, affected areas, important tradeoffs, and validation.
 - End every plan with **File accounting**: list every file to create, edit, or delete and the exact total, including planning and progress files.
 - Wait for explicit approval before file changes, dependency or skill installation, or commands that change project state. Read-only investigation is allowed before approval. An explicit instruction to carry out the stated work counts as authorization; questions and suggestions alone do not.
-- Present the plan in chat first. After approval, record it in `working.md` before implementation; include this write in the approved file accounting. Do not write an unapproved plan merely to satisfy the logging rule.
+- Present the plan in chat first. After approval, record it in `docs/progress.md` before implementation; include this write in the approved file accounting. Update that same record with the outcome rather than duplicating it elsewhere. Do not write an unapproved plan merely to satisfy the logging rule.
 - Build incrementally, section by section and component by component. Complete approved work and checks without asking about every file. Seek renewed approval if scope, dependencies, architecture, or visual direction materially changes.
 - Preserve unrelated work. No drive-by refactors or formatting churn; suggest optional improvements instead.
 - Do not commit, push, deploy, publish, or perform destructive operations without authorization for that action. Hooks execute code and require approval before installation or enabling.
@@ -64,7 +64,7 @@ Before frontend work, read in this order, stopping when the task has enough cont
 - Share code representing the same responsibility; avoid giant configurable components and premature abstractions. Features may use shared foundations; shared foundations must not depend on feature-specific code.
 - Keep feature-specific pages, components, hooks, API access, and data together. Separate presentation, layout, and data responsibilities; use readable names and add subfolders only when they improve navigation.
 - Preserve hover, pressed, focus-visible, disabled, loading, error, and success states where relevant. Keep keyboard operation and readable contrast. Inspect nearby consumers before changing shared interfaces.
-- Keep the selected icon family consistent. shadcn/ui has been recommended, but adopting/installing it is not yet approved; do not overwrite the existing UI kit or assume its setup is complete. Map any approved foundation to FaithLink's tokens and styling rather than shipping defaults.
+- Keep Lucide icons consistent. The owner approved shadcn/ui adoption on 2026-11-21, using the existing base-nova configuration and Base UI primitives. Adapt components individually to FaithLink's tokens and existing APIs; do not bulk-overwrite the UI kit or ship registry defaults unchanged.
 - Use imagery, composition, typography, and purposeful interaction to express the approved brand. Do not add generic sections, fabricated testimonials, unnecessary copy, or unapproved decorative patterns.
 
 ### Motion and sample data

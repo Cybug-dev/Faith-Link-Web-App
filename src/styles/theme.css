@@ -31,10 +31,29 @@
   --ease-*: initial;
 
   /* Base unit for p-*, m-*, gap-*, size-*  (4px). Matches --space-* in tokens.css. */
-  --spacing: 0.25rem;
+  --spacing: var(--space-1);
 
   --color-transparent: transparent;
   --color-current: currentColor;
+
+  /* Standard shadcn utilities share the existing semantic palette. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
   /* Surfaces */
   --color-canvas: var(--color-bg-canvas);
@@ -97,7 +116,16 @@
   --radius-sm: var(--round-sm);
   --radius-tile: var(--round-tile);
   --radius-md: var(--round-md);
+  --radius-lg: var(--round-lg);
+  --radius-control: var(--round-control);
+  --radius-card: var(--round-card);
+  --radius-dialog: var(--round-dialog);
   --radius-full: var(--round-full);
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-card);
+  --shadow-md: var(--elevation-raised);
+  --shadow-lg: var(--elevation-popover);
+  --shadow-xl: var(--elevation-modal);
   --shadow-card: var(--elevation-card);
   --shadow-raised: var(--elevation-raised);
   --shadow-popover: var(--elevation-popover);
@@ -125,8 +153,11 @@
 
   --font-sans: var(--font-family-sans);
   --font-weight-regular: var(--weight-regular);
+  --font-weight-normal: var(--weight-regular);
+  --font-weight-medium: var(--weight-semibold);
   --font-weight-semibold: var(--weight-semibold);
   --font-weight-bold: var(--weight-bold);
+  --font-weight-extrabold: var(--weight-extrabold);
 
   /* Breakpoints: keep in sync with the @media rules in tokens.css. */
   --breakpoint-tablet: 37.5rem;
