@@ -72,9 +72,9 @@ Shared roles: 4px spacing unit, 16px card padding, 24px section gaps and control
 | Component | Path | Variants / notes |
 |-----------|------|------------------|
 | Button | `src/components/ui/button.tsx` (+ `button-variants.ts`, also used to style router Links as buttons) | shadcn Base UI primitive adapted to the existing API; `data-slot="button"`. primary (amber gradient, navy label via `text-primary-foreground`, soft raised shadow), secondary, outline, surface, ghost, text, danger, solid, soft retained. Navy keyboard outline. xs/sm: 44px below desktop, 32px/36px on desktop; md 48px, lg 56px, icon 48px. `text-control` defaults to 14px semibold; `loading` retains spinner, aria-busy and disabled protection. |
-| Input | `src/components/ui/input.tsx` | 52px white pill + soft shadow, **no border** (owner); 14px text, 16px on iOS (stops Safari zoom, `global.css`); focus = amber ring + icon turns dark amber; error = red ring via `aria-invalid`; `startIcon`, `endAdornment` |
+| Input | `src/components/ui/input.tsx` | Base UI input adapted to the existing native props/ref API; white pill + soft shadow, no border; shared 48px control height, 16px text on every device, navy focus ring and focused icon, red error ring retained while focused. Disabled/read-only surfaces are muted. `startIcon` and `endAdornment` preserved; `data-slot="input"`. |
 | Select | `src/components/ui/select.tsx` | native `<select>` drawn like Input (52px white pill, soft shadow, no border, amber focus ring) + lucide ChevronDown; phones get their own picker. First used for the Bible Learning topic filter |
-| PasswordInput | `src/components/ui/password-input.tsx` | show/hide toggle (44px hit area); icon shows state: slashed eye = hidden, open eye = visible |
+| PasswordInput | `src/components/ui/password-input.tsx` | inherits Input styling; show/hide toggle has a 44px hit area and navy keyboard outline; icon shows state: slashed eye = hidden, open eye = visible. Disabled/read-only fields disable the toggle; visibility changes retain the value and never submit the form. |
 | FormField, FieldError | `src/components/ui/form-field.tsx` | render-prop wiring label/hint/error/aria; `hideLabel`, `labelAction` |
 | Alert | `src/components/ui/alert.tsx` | danger (role=alert; Stitch error banner: borderless pink, filled icon, red title, 14px text), warning, success, info (role=status) |
 | Checkbox | `src/components/ui/checkbox.tsx` | native input + drawn 20px soft filled box, no border (Stitch "Mobile Auth UI Design" sign-in); checked = amber + check; label may hold links |
@@ -174,7 +174,7 @@ Per the owner's instruction to drop inconsistent and unnecessary content.
 - `src/features/auth/auth-client.ts` now calls Neon Auth; tests use `src/test/fake-auth-client.ts`. Still unbuilt from the contract: "Last used" tag, session handling, route guards.
 - Linked pages not built (open the coming-soon popup): `/terms`, `/privacy`.
 - **Decision for the owner:** Stitch puts "Continue with Google" below the form (built that way); the backend auth notes recommend above it. Swap the `<GoogleButton />` block if you want the notes' order.
-- Inputs have no border (owner decision); the shadow alone separates white fields from the off-white page. The amber focus ring is ~2:1 on the canvas, below the 3:1 of WCAG 1.4.11; the dark-amber icon change backs it up. Check in a real browser.
+- Shared Input now has a navy focus ring and 16px text; legacy Select still uses the amber focus ring and 52px height until its own migration. Verify the borderless white surface, focus/error states and adornment spacing in a real browser when inspection is available.
 - Password rule (8+ characters, a number, a symbol) is enforced client-side only; the backend should enforce the same.
 - Resend cooldown (30s) is an assumption, not in the backend contract.
 - Hero photos are AI-generated placeholders; Scripture translation and licence to be confirmed.
