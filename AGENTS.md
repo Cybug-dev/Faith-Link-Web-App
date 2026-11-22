@@ -64,7 +64,7 @@ Before frontend work, read in this order, stopping when the task has enough cont
 - Share code representing the same responsibility; avoid giant configurable components and premature abstractions. Features may use shared foundations; shared foundations must not depend on feature-specific code.
 - Keep feature-specific pages, components, hooks, API access, and data together. Separate presentation, layout, and data responsibilities; use readable names and add subfolders only when they improve navigation.
 - Preserve hover, pressed, focus-visible, disabled, loading, error, and success states where relevant. Keep keyboard operation and readable contrast. Inspect nearby consumers before changing shared interfaces.
-- Keep Lucide icons consistent. The owner approved shadcn/ui adoption on 2026-11-21, using the existing base-nova configuration and Base UI primitives. Adapt components individually to FaithLink's tokens and existing APIs; do not bulk-overwrite the UI kit or ship registry defaults unchanged.
+- The owner approved a Phosphor icon trial in the header on 2026-11-22; keep its icons regular-weight and consistent. Other areas retain Lucide until a broader migration is agreed. The owner approved shadcn/ui adoption on 2026-11-21, using the existing base-nova configuration and Base UI primitives. Adapt components individually to FaithLink's tokens and existing APIs; do not bulk-overwrite the UI kit or ship registry defaults unchanged.
 - Use imagery, composition, typography, and purposeful interaction to express the approved brand. Do not add generic sections, fabricated testimonials, unnecessary copy, or unapproved decorative patterns.
 
 ### Motion and sample data

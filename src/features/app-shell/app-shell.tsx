@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { Bell, ChevronDown, Plus, Search } from 'lucide-react'
+import { BellIcon } from '@phosphor-icons/react/dist/csr/Bell'
+import { CaretDownIcon } from '@phosphor-icons/react/dist/csr/CaretDown'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react/dist/csr/MagnifyingGlass'
+import { PlusIcon } from '@phosphor-icons/react/dist/csr/Plus'
 import { NavLink, useLocation } from 'react-router'
 import { Logo } from '@/components/brand/logo'
 import { useComingSoon } from '@/components/coming-soon/coming-soon-context'
@@ -13,14 +16,13 @@ import './app-shell.scss'
 
 const PROFILE_NAME_MAX_LENGTH = 12
 
-// The pill after the wordmark names where you are (Stitch church board).
-const PAGE_PILLS: Record<string, string> = { '/home': 'Home', '/church': 'Community hub', '/lessons': 'Bible lessons' }
+const PAGE_LABELS: Record<string, string> = { '/home': 'Home', '/church': 'Community hub', '/lessons': 'Bible lessons' }
 
 const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
 
-function pagePill(pathname: string): string | undefined {
-  const section = Object.keys(PAGE_PILLS).find((path) => pathname === path || pathname.startsWith(`${path}/`))
-  return section && PAGE_PILLS[section]
+function pageLabel(pathname: string): string | undefined {
+  const section = Object.keys(PAGE_LABELS).find((path) => pathname === path || pathname.startsWith(`${path}/`))
+  return section && PAGE_LABELS[section]
 }
 
 function truncateName(name: string, maxLength: number): string {
@@ -31,7 +33,7 @@ function NotificationsButton({ unread, onClick }: { unread: number; onClick: () 
   const label = unread > 0 ? `Notifications, ${unread} new` : 'Notifications'
   return (
     <Button variant="surface" size="icon" className="notify-button" aria-label={label} onClick={onClick}>
-      <Bell aria-hidden className="notify-icon" />
+      <BellIcon aria-hidden weight="regular" className="notify-icon" />
       {unread > 0 && <span aria-hidden className="notify-dot" />}
     </Button>
   )
@@ -46,7 +48,7 @@ export function AppShell() {
   const viewer = useViewer()
   const showComingSoon = useComingSoon()
   const { pathname } = useLocation()
-  const pill = pagePill(pathname)
+  const label = pageLabel(pathname)
   const searchRef = useRef<HTMLInputElement>(null)
 
   // Cmd/Ctrl + K jumps to search, as the hint in the field says.
@@ -65,14 +67,14 @@ export function AppShell() {
     <div className="app-shell">
       <Sidebar />
 
-      <header className="topbar">
+      <header className="topbar" aria-label="Application header">
         <Logo mark="cross" className="topbar-logo" />
         <div className="topbar-brand">
           <span className="topbar-wordmark">
             FaithLink
             <span aria-hidden className="topbar-wordmark-dot" />
           </span>
-          {pill && <span className="topbar-pill">{pill}</span>}
+          {label && <span className="topbar-page">{label}</span>}
         </div>
         <search className="topbar-search">
           {/* Search results come with the backend; until then Enter opens the coming-soon popup. */}
@@ -84,7 +86,7 @@ export function AppShell() {
           >
             <Input
               type="search"
-              startIcon={Search}
+              startIcon={MagnifyingGlassIcon}
               placeholder="Search lessons, quizzes and activities"
               aria-label="Search"
               className="topbar-search-input"
@@ -97,11 +99,10 @@ export function AppShell() {
         </search>
         <div className="topbar-actions">
           <button type="button" className="topbar-invite" onClick={() => showComingSoon('Invites')}>
-            <Plus aria-hidden className="topbar-invite-icon" />
+            <PlusIcon aria-hidden weight="regular" className="topbar-invite-icon" />
             New Invite
           </button>
           <NotificationsButton unread={viewer.unreadNotifications} onClick={() => showComingSoon('Notifications')} />
-          <span aria-hidden className="topbar-divider" />
           <button
             type="button"
             className="profile-button"
@@ -116,7 +117,7 @@ export function AppShell() {
               <span className="profile-name">{truncateName(viewer.firstName, PROFILE_NAME_MAX_LENGTH)}</span>
               <span className="profile-role">{viewer.role}</span>
             </span>
-            <ChevronDown aria-hidden className="profile-chevron" />
+            <CaretDownIcon aria-hidden weight="regular" className="profile-chevron" />
           </button>
         </div>
       </header>
