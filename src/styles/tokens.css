@@ -128,8 +128,10 @@
   /* ── 2. Semantic colour ──────────────────────────────────────────── */
 
   /* Backgrounds */
-  --color-bg-canvas: #fdf9f3; /* page background: barely warm, almost white (onboarding reference, app-wide) */
+  --color-bg-canvas: #fffbf5; /* Luminous cream from the approved warm-depth direction. */
   --color-bg-surface: var(--palette-neutral-0); /* cards, inputs, sheets */
+  --gradient-home-depth: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--color-accent-bg) 14%, transparent), transparent 70%);
+  --home-depth-height: calc(var(--hero-min-h-sm) + var(--space-20) + var(--space-10));
   --color-bg-subtle: var(--palette-neutral-50); /* quiet panels, table stripes */
   --color-bg-muted: var(--palette-neutral-100); /* tracks, skeletons, chips at rest */
   --color-bg-inverse: var(--palette-night-950); /* sidebar, hero panels, secondary buttons, quiz card */

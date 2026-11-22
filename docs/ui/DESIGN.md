@@ -8,11 +8,13 @@ Barely warm, almost-white canvas, deep navy ink, one amber accent (orange gradie
 
 ## Color
 
+Warm depth (owner, 2026-11-22): shared luminous cream canvas `#FFFBF5` with white content surfaces. Home adds a faint static amber fade at the top through `--gradient-home-depth`, confined to `--home-depth-height` and transparent below. Other screens inherit the plain cream canvas; forms and reading content do not acquire decorative gradients. This follows background concept A in `reference-images/faithlink-background-comparison-v1.png` without changing spacing, cards or illustration assets.
+
 Use semantic tokens (`--color-*`), never `--palette-*` or hex, in components. Tailwind names come from `theme.css` (`bg-canvas`, `text-fg`, `border-line-control`, `bg-accent`).
 
 | Role | Token | Hex |
 |------|-------|-----|
-| Canvas / surface | `--color-bg-canvas` / `-surface` | `#FDF9F3` / `#FFFFFF` |
+| Canvas / surface | `--color-bg-canvas` / `-surface` | `#FFFBF5` / `#FFFFFF` |
 | Text / secondary / muted | `--color-text-primary` / `-secondary` / `-muted` | `#14213D` (navy) / `#4F5864` / `#5F6B78` |
 | Accent fill, gradient, label on it | `--color-accent-bg`, `--gradient-accent`, `--color-text-on-accent` | `#F39C2B`, `#DA8826` → `#F39C2B`, white |
 | Primary Button label | `--color-text-on-primary-action` | `#1B2B5A` (navy); separate from other on-accent text |

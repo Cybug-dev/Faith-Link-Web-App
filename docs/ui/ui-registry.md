@@ -30,7 +30,7 @@ Keep entries one line each. Paths are repo-relative. Intent and conventions: [`D
 | Decision          | Value |
 |-------------------|-------|
 | Accent            | Amber `#F39C2B`; shared primary buttons use `--gradient-accent` with navy `--color-text-on-primary-action` (owner, 2026-11-21); other on-accent consumers remain unchanged; orange `#C27419` for links and focus (no brown anywhere, owner) |
-| Ink / canvas      | Navy `#1B2B5A` text only; every dark surface (sidebar, logo tile, focus/streak/quiz cards, secondary button) is night `#1A1F28` with `#2A303B` raised, from the Stitch desktop sidebar and quiz screen (owner, 2026-10-17). Canvas `#FDF9F3` (almost white, app-wide) |
+| Ink / canvas      | Navy `#1B2B5A` text only; dark surfaces retain night `#1A1F28` with `#2A303B` raised. Warm-depth canvas `#FFFBF5` app-wide, white content surfaces, and a faint static amber fade at the top of Home (`--gradient-home-depth`, `--home-depth-height`), owner 2026-11-22. Background concept A: `reference-images/faithlink-background-comparison-v1.png`; layout and spacing unchanged. |
 | Radius            | 4 (checkbox) / 8 (small tags) / 12 (`--round-tile`: date, icon and badge tiles, small in-card buttons) / 16 (cards, banners, photos, code boxes) / 24 (large illustration cards and photos) / full (buttons, inputs, tabs, chips) |
 | Elevation         | Cards: 1px `--color-border-card` + faint `--elevation-card` (base component, owner 2026-10-18); soft `shadow-raised` on inputs, white buttons, tabs and on card hover; popover and modal for floating things |
 | Card style (2026-10-19) | Stitch "FaithLink Home Dashboard - Desktop Redesign" (project "FaithLink Premium Design System", `ad87a721eefa41ad9105af38380f26ea`) replaces the base component below for card edge, corners and hover, app-wide (owner): 24px corners, `--color-border-card` slate hairline, `--elevation-card`; `card-hover` now lifts 2px with `--elevation-card-hover`, no border or fill change. Home card text uses `--color-card-*` (cool slate `--palette-cool-*`), except titles and bold text, which stay navy ink (`--color-card-title` = `--color-text-primary`, owner); `SectionLink` is muted slate, amber on hover |
@@ -46,7 +46,7 @@ Use the semantic names; never `--palette-*` in components. Full values in `token
 
 | Group | Tokens |
 |-------|--------|
-| Background | `--color-bg-canvas` `-surface` `-subtle` `-muted` `-inverse` `-inverse-raised` `-scrim` `-scrim-photo` `-glass`; decorative only: `--color-deco-glow` `--color-deco-shape` |
+| Background | `--color-bg-canvas` `-surface` `-subtle` `-muted` `-inverse` `-inverse-raised` `-scrim` `-scrim-photo` `-glass`; Home warm depth: `--gradient-home-depth`, `--home-depth-height`; decorative only: `--color-deco-glow` `--color-deco-shape` |
 | Text | `--color-text-primary` `-secondary` `-muted` `-placeholder` `-disabled` `-inverse` `-accent` `-on-accent` `-on-primary-action` |
 | Border | `--color-border-subtle` `-control` `-control-hover`; cards: `--color-border-card` `-row` `-soft`; `--color-bg-row-hover` `--color-bg-soft` `-soft-hover` |
 | Tones | `--gradient-photo-right`, `--gradient-accent-overlay` (photo scrims); `--color-tone-{amber,green,blue,purple,teal}-{bg,border,solid}`, `-dot` (amber, green, blue, purple), `-text` (amber, green, blue); `--gradient-date-accent` `-quiet` |

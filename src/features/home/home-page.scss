@@ -4,6 +4,9 @@
 // row one wider | narrower (Upcoming | Progress), row two the mirror (Recent | Trending).
 // Both rows split about 58 : 42 so neither side squeezes the other (owner, 2026-10-19).
 .home-page {
+  background-image: var(--gradient-home-depth);
+  background-repeat: no-repeat;
+  background-size: 100% var(--home-depth-height);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
