@@ -9,9 +9,8 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
-  // Fixed origin: the backend CORS allowlist and Neon Auth trusted domains expect
-  // http://localhost:5173, so fail loudly instead of drifting to another port.
-  server: { port: 5173, strictPort: true },
+  // Prefer 5173; API and auth allowlists must also permit any fallback origin.
+  server: { port: 5173, strictPort: false },
   test: {
     environment: 'jsdom',
     globals: true,
