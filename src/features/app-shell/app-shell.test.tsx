@@ -6,10 +6,12 @@ import { renderRoute } from '@/test/render-route'
 
 describe('Application header', () => {
   beforeAll(() => Promise.all([import('./app-shell'), import('@/features/home/home-page')]), 60000)
+  beforeEach(() => vi.stubGlobal('scrollY', 0))
+  afterEach(() => vi.unstubAllGlobals())
 
-  async function renderHeader() {
+  async function renderHeader(entry = '/home') {
     fakeSession.signIn()
-    renderRoute('/home')
+    renderRoute(entry)
     return screen.findByRole('banner', { name: 'Application header' }, LAZY_ROUTE)
   }
 
@@ -17,6 +19,31 @@ describe('Application header', () => {
     const header = await renderHeader()
     expect(within(header).getByText('Home')).toBeInTheDocument()
     expect(within(header).getByRole('button', { name: /account menu/i })).toBeInTheDocument()
+    expect(header.parentElement).toHaveAttribute('data-home', 'true')
+  })
+
+  it('does not apply the Home background to other app pages', async () => {
+    const header = await renderHeader('/lessons')
+    expect(header.parentElement).toHaveAttribute('data-home', 'false')
+  })
+
+  it('updates the header surface state when scrolling away from and back to the top', async () => {
+    const header = await renderHeader()
+    expect(header).toHaveAttribute('data-scrolled', 'false')
+
+    vi.stubGlobal('scrollY', 24)
+    fireEvent.scroll(window)
+    expect(header).toHaveAttribute('data-scrolled', 'true')
+
+    vi.stubGlobal('scrollY', 0)
+    fireEvent.scroll(window)
+    expect(header).toHaveAttribute('data-scrolled', 'false')
+  })
+
+  it('recognizes an already restored scroll position when the shell mounts', async () => {
+    vi.stubGlobal('scrollY', 24)
+    const header = await renderHeader()
+    expect(header).toHaveAttribute('data-scrolled', 'true')
   })
 
   it.each([

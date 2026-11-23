@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BellIcon } from '@phosphor-icons/react/dist/csr/Bell'
 import { CaretDownIcon } from '@phosphor-icons/react/dist/csr/CaretDown'
 import { MagnifyingGlassIcon } from '@phosphor-icons/react/dist/csr/MagnifyingGlass'
@@ -50,6 +50,14 @@ export function AppShell() {
   const { pathname } = useLocation()
   const label = pageLabel(pathname)
   const searchRef = useRef<HTMLInputElement>(null)
+  const [isScrolled, setIsScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 0)
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 0)
+    updateScrollState()
+    window.addEventListener('scroll', updateScrollState, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrollState)
+  }, [])
 
   // Cmd/Ctrl + K jumps to search, as the hint in the field says.
   useEffect(() => {
@@ -64,10 +72,10 @@ export function AppShell() {
   }, [])
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-home={pathname === '/home' || pathname === '/home/'}>
       <Sidebar />
 
-      <header className="topbar" aria-label="Application header">
+      <header className="topbar" aria-label="Application header" data-scrolled={isScrolled}>
         <Logo mark="cross" className="topbar-logo" />
         <div className="topbar-brand">
           <span className="topbar-wordmark">

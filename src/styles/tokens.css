@@ -256,6 +256,7 @@
 
   /* Desktop top bar (Stitch premium board): frosted white with a hairline under it. */
   --color-bg-topbar: rgb(255 255 255 / 0.8);
+  --color-bg-topbar-warm: color-mix(in srgb, var(--color-bg-canvas) 80%, transparent);
   --color-border-topbar: rgb(226 232 240 / 0.8);
 
   /* Focus banner (Stitch premium board). */

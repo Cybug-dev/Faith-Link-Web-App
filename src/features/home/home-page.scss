@@ -23,6 +23,10 @@
   // Keep the page itself from ever scrolling sideways.
   overflow-x: clip;
 
+  @media (width < $bp-desktop) {
+    background-image: none;
+  }
+
   @include desktop {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.4fr) minmax(0, 1fr);
     grid-template-areas:

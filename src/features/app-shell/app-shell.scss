@@ -7,6 +7,15 @@
   background: var(--color-bg-canvas);
   color: var(--color-text-primary);
 
+  @media (width < $bp-desktop) {
+    // One backdrop keeps the transparent header and Home content visually continuous.
+    &[data-home='true'] {
+      background-image: var(--gradient-home-depth);
+      background-repeat: no-repeat;
+      background-size: 100% var(--home-depth-height);
+    }
+  }
+
   @include desktop {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr); // the sidebar sets its own (animated) width
@@ -27,16 +36,39 @@
     justify-content: space-between;
     gap: var(--space-4);
     min-height: var(--topbar-h);
-    padding: var(--space-2) var(--page-margin);
-    background: var(--color-bg-canvas);
-    box-shadow: var(--elevation-xs);
+    padding: calc(env(safe-area-inset-top, 0px) + var(--space-2)) var(--page-margin) var(--space-2);
+    background: transparent;
 
-    // A soft surface separates the header without a dividing border.
+    @media (width < $bp-desktop) {
+      // The overlay divider keeps scroll-state changes from shifting page content.
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: var(--border-width);
+        background: var(--color-border-subtle);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      &[data-scrolled='true'] {
+        background: var(--color-bg-topbar-warm);
+        -webkit-backdrop-filter: blur(var(--blur-glass));
+        backdrop-filter: blur(var(--blur-glass));
+
+        &::after {
+          opacity: 1;
+        }
+      }
+    }
+
     @include desktop {
       grid-area: topbar;
       min-height: var(--space-20);
       padding-block: 0;
       background: var(--color-bg-topbar);
+      box-shadow: var(--elevation-xs);
       backdrop-filter: blur(var(--blur-glass));
     }
   }
@@ -213,11 +245,11 @@
     }
   }
 
-  // Slightly larger on phones; desktop keeps its original dimensions.
+  // Compact controls leave breathing room within the mobile header.
   .notify-button {
     position: relative;
-    width: var(--space-8);
-    height: var(--space-8);
+    width: var(--control-h-xs);
+    height: var(--control-h-xs);
 
     @include desktop {
       width: var(--control-h-sm);
@@ -258,8 +290,8 @@
   }
 
   .notify-icon {
-    width: var(--icon-md);
-    height: var(--icon-md);
+    width: var(--icon-sm);
+    height: var(--icon-sm);
   }
 
   // Amber dot, not red: amber is the one accent and red is kept for errors (DESIGN.md).
@@ -300,8 +332,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--space-8);
-    height: var(--space-8);
+    width: var(--control-h-xs);
+    height: var(--control-h-xs);
     flex-shrink: 0;
     border-radius: var(--round-full);
     background: var(--color-bg-inverse);
