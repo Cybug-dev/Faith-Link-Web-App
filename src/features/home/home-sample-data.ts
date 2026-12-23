@@ -1,26 +1,9 @@
 /**
- * SAMPLE DATA for the UI build only: the shapes the home screen expects from
- * the backend. Replace with API data (and live updates over the WebSocket)
- * when those endpoints exist.
+ * SAMPLE DATA for the UI build only. Future API adapters provide these display
+ * values; these types do not prescribe backend contracts.
  */
 
-export type FocusLesson = {
-  title: string
-  verse: { text: string; reference: string }
-  to: string
-  image: { src: string; alt: string }
-}
-
-/** The stats panel on the focus banner (owner kept points and levels as designed, 2026-10-17). */
-export type WelcomeStats = {
-  message: string
-  streakDays: number
-  points: number
-  level: number
-  levelName: string
-  verse: { text: string; reference: string }
-  image: { src: string; alt: string }
-}
+import type { ActivitySummary, FeaturedContent } from './focus-banner-types'
 
 export type ActivityItem = {
   id: string
@@ -58,27 +41,34 @@ function unsplash(id: string, width: number): string {
 }
 
 const FOCUS_PHOTO = '1508672019048-805c876b67e2'
-/** Behind the welcome panel when it stands on its own (decorative). */
-const WELCOME_PHOTO = '1519904981063-b0cf448d479e'
-export const WELCOME_IMAGE_SRCSET = [480, 800].map((w) => `${unsplash(WELCOME_PHOTO, w)} ${w}w`).join(', ')
-
-export const FOCUS_IMAGE_SRCSET = [640, 1200, 1800].map((w) => `${unsplash(FOCUS_PHOTO, w)} ${w}w`).join(', ')
-
-export const SAMPLE_FOCUS: FocusLesson = {
+export const SAMPLE_FEATURED: FeaturedContent = {
+  id: 'featured-lesson',
+  status: { label: 'Today’s Focus', tone: 'amber' },
   title: 'The Burning Ones',
-  verse: { text: 'Ye are the light of the world. A city that is set on an hill cannot be hid.', reference: 'Matthew 5:14-16' },
-  to: '/lessons',
-  image: { src: unsplash(FOCUS_PHOTO, 1200), alt: 'A person sitting alone by a calm mountain lake' },
+  quote: { text: 'Ye are the light of the world. A city that is set on an hill cannot be hid.', reference: 'Matthew 5:14-16' },
+  action: { type: 'link', label: 'Continue Learning', to: '/lessons' },
+  image: {
+    src: unsplash(FOCUS_PHOTO, 1200),
+    srcSet: [480, 800, 1200].map((w) => unsplash(FOCUS_PHOTO, w) + ' ' + w + 'w').join(', '),
+    alt: '',
+  },
 }
 
-export const SAMPLE_WELCOME: WelcomeStats = {
-  message: 'Keep going. You’re making an impact!',
-  streakDays: 4,
-  points: 1280,
-  level: 14,
-  levelName: 'Growing Strong',
-  verse: { text: 'Be strong and courageous…', reference: 'Joshua 1:9' },
-  image: { src: unsplash(WELCOME_PHOTO, 800), alt: '' },
+// Points and levels remain illustrative until supported by the backend.
+export const SAMPLE_ACTIVITY_SUMMARY: ActivitySummary = {
+  title: 'Welcome back!',
+  description: 'Keep going. You’re making an impact!',
+  quote: { text: 'Be strong and courageous…', reference: 'Joshua 1:9' },
+  image: {
+    src: unsplash('1519904981063-b0cf448d479e', 800),
+    srcSet: [480, 800].map((w) => unsplash('1519904981063-b0cf448d479e', w) + ' ' + w + 'w').join(', '),
+    alt: '',
+  },
+  metrics: [
+    { id: 'streak', icon: 'flame', value: '4', label: 'Day Streak', tone: 'amber' },
+    { id: 'points', icon: 'star', value: '1,280', label: 'Points', tone: 'blue' },
+    { id: 'level', icon: 'chart', value: 'Level 14', label: 'Growing Strong', tone: 'green' },
+  ],
 }
 
 export const SAMPLE_ACTIVITIES: ActivityItem[] = [

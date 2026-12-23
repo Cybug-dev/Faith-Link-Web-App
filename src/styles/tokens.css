@@ -403,6 +403,20 @@
 
   /* ── 6. Control sizing ───────────────────────────────────────────── */
 
+  --featured-wide-columns: minmax(0, 1fr) minmax(0, 32rem);
+  --featured-verse-line-height: 1.625;
+  --stat-icon-size: calc(var(--icon-md) * 1.3);
+  --stat-tile-padding: calc(var(--space-2) + var(--space-1) / 2);
+  --animation-stat-glow: stat-glow 1.8s ease-in-out infinite;
+  --animation-flame-sway: flame-sway 1.4s ease-in-out infinite;
+  --animation-flame-breathe: flame-breathe 0.9s ease-in-out infinite alternate;
+  --animation-stat-star: star-float 3s ease-in-out infinite, stat-glow 3s ease-in-out infinite;
+  --animation-level-grow: level-grow 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  --stat-bar-delay-2: 0.18s;
+  --stat-bar-delay-3: 0.36s;
+  --stat-glow-small: drop-shadow(0 0 3px var(--color-stat-glow));
+  --stat-glow-large: drop-shadow(0 0 10px var(--color-stat-glow));
+  --stat-float-offset: calc(var(--space-1) / -2);
   --hero-min-h-sm: 13.5rem; /* top banners on phones (home focus, church cover) */
   --hero-min-h: 15rem; /* top banners from tablet up */
   --control-h-xs: 1.75rem; /* 28 — phone top-bar bell and avatar (owner) */
@@ -487,4 +501,28 @@
   :root {
     --page-margin: var(--space-8);
   }
+}
+
+/* Existing stat motion, retained during the Tailwind migration. */
+@keyframes flame-sway {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  25% { transform: scale(0.96, 1.06) skewX(3deg); }
+  50% { transform: scale(1.03, 0.96) skewX(-2deg); }
+  75% { transform: scale(0.98, 1.04) skewX(2deg); }
+}
+@keyframes flame-breathe {
+  from { opacity: 0.75; transform: scale(0.9, 0.85); }
+  to { opacity: 1; transform: scale(1.05, 1.12); }
+}
+@keyframes star-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--stat-float-offset)); }
+}
+@keyframes stat-glow {
+  0%, 100% { filter: var(--stat-glow-small); }
+  50% { filter: var(--stat-glow-large); }
+}
+@keyframes level-grow {
+  0%, 100% { transform: scaleY(0.2); opacity: 0.5; }
+  22%, 80% { transform: scaleY(1); opacity: 1; }
 }

@@ -5,12 +5,12 @@ import { FocusBanner } from './focus-banner'
 import {
   SAMPLE_ACHIEVEMENTS,
   SAMPLE_ACTIVITIES,
-  SAMPLE_FOCUS,
+  SAMPLE_FEATURED,
   SAMPLE_RECENT,
   SAMPLE_OVERVIEW,
   SAMPLE_STATS,
   SAMPLE_TRENDING,
-  SAMPLE_WELCOME,
+  SAMPLE_ACTIVITY_SUMMARY,
 } from './home-sample-data'
 import { ProgressCard } from './progress-card'
 import { QuickActions } from './quick-actions'
@@ -49,7 +49,7 @@ export function HomePage() {
       </header>
 
       <div className="home-hero">
-        <FocusBanner lesson={SAMPLE_FOCUS} welcome={SAMPLE_WELCOME} firstName={viewer.firstName} />
+        <FocusBanner featured={SAMPLE_FEATURED} summary={{ ...SAMPLE_ACTIVITY_SUMMARY, title: `Welcome back, ${viewer.firstName}!` }} />
       </div>
 
       <div className="home-actions">
