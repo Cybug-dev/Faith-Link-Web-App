@@ -3,12 +3,12 @@ import { BellIcon } from '@phosphor-icons/react/dist/csr/Bell'
 import { CaretDownIcon } from '@phosphor-icons/react/dist/csr/CaretDown'
 import { MagnifyingGlassIcon } from '@phosphor-icons/react/dist/csr/MagnifyingGlass'
 import { PlusIcon } from '@phosphor-icons/react/dist/csr/Plus'
-import { NavLink, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
 import { Logo } from '@/components/brand/logo'
 import { useComingSoon } from '@/components/coming-soon/coming-soon-context'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { PRIMARY_NAV } from './nav-items'
+import { MobileBottomNav } from './mobile-bottom-nav'
 import { PageTransition } from './page-transition'
 import { useViewer } from './use-viewer'
 import { Sidebar } from './sidebar'
@@ -136,23 +136,7 @@ export function AppShell() {
         <PageTransition />
       </main>
 
-      <nav className="bottom-nav" aria-label="Main">
-        <ul className="bottom-nav-list">
-          {PRIMARY_NAV.map((item) => {
-            const Icon = item.icon
-            return (
-              <li key={item.to}>
-                <NavLink to={item.to} className="bottom-nav-link">
-                  <span className="bottom-nav-pill">
-                    <Icon aria-hidden className="bottom-nav-icon" />
-                  </span>
-                  {item.label}
-                </NavLink>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
+      <MobileBottomNav viewer={viewer} />
     </div>
     </SidebarStateProvider>
   )

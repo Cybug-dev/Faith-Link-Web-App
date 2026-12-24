@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { fakeSession } from '@/test/fake-auth-client'
 import { LAZY_ROUTE } from '@/test/lazy-route'
@@ -66,5 +66,35 @@ describe('Application header', () => {
     const header = await renderHeader()
     await userEvent.type(within(header).getByRole('searchbox', { name: 'Search' }), 'Joseph{Enter}')
     expect(screen.getByRole('heading', { name: 'Search is coming soon' })).toBeInTheDocument()
+  })
+
+  it('opens the More sheet and shows tappable Soon destinations', async () => {
+    await renderHeader()
+    await userEvent.click(screen.getByRole('button', { name: 'More navigation' }))
+    expect(screen.getByRole('dialog', { name: 'More navigation' })).toBeInTheDocument()
+    expect(screen.getByText('Coming soon')).toBeInTheDocument()
+    const dialog = screen.getByRole('dialog', { name: 'More navigation' })
+    expect(within(dialog).getByText('Alex Turner')).toBeInTheDocument()
+    expect(within(dialog).getByText('Member')).toBeInTheDocument()
+    expect(within(dialog).getByRole('heading', { name: 'Coming soon' })).toBeInTheDocument()
+    const quizzes = within(dialog).getByRole('button', { name: 'Quizzes' })
+    expect(quizzes).toHaveAttribute('aria-disabled', 'true')
+    expect(within(dialog).getByRole('button', { name: /Settings.*Soon/ })).toHaveAttribute('aria-disabled', 'true')
+    expect(within(dialog).getAllByText('Soon')).toHaveLength(1)
+    await userEvent.click(quizzes)
+    expect(screen.getByRole('heading', { name: 'Quizzes is coming soon' })).toBeInTheDocument()
+  })
+
+  it('closes the More sheet on Escape and browser Back', async () => {
+    await renderHeader()
+    const more = screen.getByRole('button', { name: 'More navigation' })
+    await userEvent.click(more)
+    expect(screen.getByRole('dialog', { name: 'More navigation' })).toBeInTheDocument()
+    fireEvent.keyDown(window, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'More navigation' })).not.toBeInTheDocument())
+
+    await userEvent.click(more)
+    fireEvent.popState(window)
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'More navigation' })).not.toBeInTheDocument())
   })
 })
