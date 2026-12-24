@@ -2,8 +2,6 @@ import { useId, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { useComingSoon } from '@/components/coming-soon/coming-soon-context'
-import { Button } from '@/components/ui/button'
-import { buttonVariants } from '@/components/ui/button-variants'
 import { cn } from '@/lib/cn'
 import type { ActivitySummary, BannerAction, FeaturedContent } from './focus-banner-types'
 import { FlameIcon, LevelIcon, StarIcon } from './stat-icons'
@@ -39,14 +37,42 @@ function BannerPhoto({ image, className, priority = false }: {
   )
 }
 
+/** Featured CTA: white on amber, soft amber glow, prior compact padding with a touch more room on desktop. */
+const focusActionClassName = cn(
+  'group/focus-action relative inline-flex max-w-full items-center justify-center gap-2 overflow-hidden',
+  'h-auto rounded-tile px-5 py-[calc(var(--space-2)+var(--space-1)/2)] desktop:px-6 desktop:py-2.5',
+  'bg-(image:--gradient-accent-button) text-(length:--type-xs) font-semibold text-(--color-text-on-accent)',
+  'shadow-(--elevation-accent-button)',
+  'transition-[background,box-shadow] duration-(--motion-duration-base) ease-(--motion-ease-standard)',
+  'hover:bg-(image:--gradient-accent-button-hover) hover:shadow-(--elevation-accent-button-hover)',
+  'focus-visible:outline-none focus-visible:bg-(image:--gradient-accent-button-hover) focus-visible:shadow-(--elevation-accent-button-hover)',
+  'motion-reduce:transition-none',
+)
+
 function FeaturedAction({ action }: { action: BannerAction }) {
   const showComingSoon = useComingSoon()
-  const content = <><span className="min-w-0 truncate">{action.label}</span><ArrowRight aria-hidden="true" className="size-(--icon-sm)" /></>
-  const className = 'max-w-full rounded-tile shadow-(--elevation-accent-button)'
-  return action.type === 'link' ? (
-    <Link to={action.to} className={buttonVariants({ size: 'sm', className })}>{content}</Link>
-  ) : (
-    <Button size="sm" className={className} onClick={() => showComingSoon(action.feature)}>{content}</Button>
+  const content = (
+    <>
+      <span className="min-w-0 truncate">{action.label}</span>
+      <ArrowRight
+        aria-hidden="true"
+        className="size-(--icon-sm) shrink-0 transition-transform duration-(--motion-duration-base) ease-(--motion-ease-out) group-hover/focus-action:translate-x-(--space-1) group-focus-visible/focus-action:translate-x-(--space-1) motion-reduce:transition-none motion-reduce:group-hover/focus-action:translate-x-0 motion-reduce:group-focus-visible/focus-action:translate-x-0"
+      />
+    </>
+  )
+
+  if (action.type === 'link') {
+    return (
+      <Link to={action.to} className={focusActionClassName}>
+        {content}
+      </Link>
+    )
+  }
+
+  return (
+    <button type="button" className={cn(focusActionClassName, 'cursor-pointer border-0 font-[inherit]')} onClick={() => showComingSoon(action.feature)}>
+      {content}
+    </button>
   )
 }
 

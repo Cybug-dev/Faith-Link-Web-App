@@ -1,26 +1,30 @@
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/cn'
 import { SectionLink, type SectionLinkProps } from './section-link'
-import './home-section.scss'
 
 type HomeSectionProps = {
   id: string
   title: string
-  /** The shared "See All →" link on the right of the heading. */
+  /** Shared "See All →" control on the right of the heading. */
   link?: SectionLinkProps
   className?: string
   children: ReactNode
 }
 
-/** A heading that sits above loose content (not inside a card), e.g. the quick action tiles. */
+/** Section heading above loose Home content (not inside a card), e.g. Quick Actions. */
 export function HomeSection({ id, title, link, className, children }: HomeSectionProps) {
   const headingId = `${id}-heading`
+
   return (
-    <section aria-labelledby={headingId} className={className ? `home-section ${className}` : 'home-section'}>
-      <div className="section-head">
-        <h2 id={headingId} className="section-title">
+    <section aria-labelledby={headingId} className={cn('flex min-w-0 flex-col gap-3', className)}>
+      <div className="flex items-center justify-between gap-4">
+        <h2
+          id={headingId}
+          className="m-0 min-w-0 text-(length:--type-lg) leading-(--type-lg-lh) font-bold tracking-(--ls-headline) text-(--color-card-title) [overflow-wrap:anywhere] tablet:text-(length:--type-xl) tablet:leading-(--type-xl-lh)"
+        >
           {title}
         </h2>
-        {link && <SectionLink {...link} />}
+        {link ? <SectionLink {...link} /> : null}
       </div>
       {children}
     </section>
