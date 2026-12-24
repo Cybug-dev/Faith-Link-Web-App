@@ -3,8 +3,47 @@
 ## Start here
 
 1. Read [`docs/progress.md`](docs/progress.md), the single record for approved plans, completed work, next steps, and open questions. Update it when finishing a task; do not maintain a separate working log.
-2. Use this file as the authoritative project guidance. `AGENT.md` points here rather than maintaining another rule set.
+2. Use this file as the single authoritative project guidance and overview (`CLAUDE.md`, `.cursor/rules/ui.mdc`, and `.github/copilot-instructions.md` all reference it).
 3. Explicit task requirements and the owner's latest decisions take precedence over older project guidance. Follow applicable higher-priority instructions throughout.
+
+## Project overview
+
+Quick orientation for AI agents starting work in this repository. There is currently no PRD or `README.md` here; backend auth docs are referenced externally at `Faith-Link-Backend/docs/AI/FEATURES/auth-and-profile.md`.
+
+### Essence
+
+**FaithLink** is a mobile-first Christian community and Bible-learning web app where believers (many of them teenagers) learn Scripture, engage through quizzes and activities, and connect with a local church.
+
+- Scripture translation: King James Version (KJV).
+- Fixed vocabulary: *Sign in*, *Create account*, *Church*, *Lesson*, *Quiz*, *Activity*, *Achievement*, *Verification code*.
+
+### Core pillars
+
+- **Learn:** Bible lessons (series, topics, categories), daily devotionals, reading plans, progress tracking.
+- **Play & compete:** Practice and live quizzes (WebSockets planned), live games, activities, achievements/badges, streaks, **rankings, and leaderboards** (confirmed by owner, 2026-12-23).
+- **Connect & serve:** Local churches (directory, join/leave, church portal, roles), groups, events, outreach and service.
+
+### Church & role model
+
+Users can belong to multiple churches. Backend roles are `admin`, `pastor`, `leader`, and `member` (with customizable `roleLabels`), plus a primary-admin transfer flow. Permissions: `church.update`, `members.view`, `members.remove`, `roles.assign`, `lessons.manage`, `quizzes.manage`, `primary.transfer`.
+
+### Current status
+
+- **Live / backend-connected:**
+  - Auth via Neon Auth (`src/features/auth/auth-client.ts`): email/password sign-in, create account, email verification code, Google sign-in, and two-step forgot/reset password (final step notifies via backend API).
+  - **My Church** (`/church`, `/church/:churchId`) connected to `/api/me` and `/api/churches/*` (`src/features/church/church-api.ts`); covers, verses, stats, filters, and regions still use sample data.
+- **UI-only with sample data:** Onboarding (`/onboarding`, 4 steps, once per device for new accounts), Home (`/home`), and Bible Lessons (`/lessons`).
+- **Not built yet (coming-soon popup):** Quizzes, Live Games, Groups, Events, Activities, Progress, Leaderboard, Settings, plus `/terms` and `/privacy`.
+
+### Planned direction (not yet built)
+
+- **Rankings & leaderboards:** Owner confirmed on 2026-12-23 that rankings and leaderboards will be included (superseding the older "no ranking" note in `docs/ui/DESIGN.md`; backend points/XP/level API is not built yet).
+- **Offline-first storage & sync:** Use IndexedDB (larger than `localStorage`) so user data persists when offline and syncs to the cloud server/database once online.
+- **Local-network connectivity (LAN/WAN):** Enable nearby users to connect locally over LAN or WAN without relying on internet access or cloud webhooks/servers. Architecture and browser transport feasibility still need to be planned.
+
+### Tech stack
+
+React 19, TypeScript 7, Vite 8, React Router 8, Tailwind CSS v4 (migrating incrementally from legacy SCSS), Base UI / shadcn (`base-nova`), `motion/react`, React Hook Form + Zod, Neon Auth, Lucide icons (Phosphor trial in header), Vitest + Testing Library, `oxlint`. Light theme for now; dark mode is planned via semantic CSS token remapping (`[data-theme='dark']`).
 
 ## Plan, approval, and scope
 
