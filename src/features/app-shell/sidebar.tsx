@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent } from 'react'
+import { useRef, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { NavLink } from 'react-router'
@@ -6,6 +6,7 @@ import { CrossMark } from '@/components/brand/logo'
 import { useComingSoon } from '@/components/coming-soon/coming-soon-context'
 import { SIDEBAR_NAV, type NavItem } from './nav-items'
 import { SidebarArt } from './sidebar-art'
+import { useSidebarState } from './sidebar-context'
 import './sidebar.scss'
 
 function SidebarItem({ item }: { item: NavItem }) {
@@ -48,25 +49,27 @@ function SidebarItem({ item }: { item: NavItem }) {
  * any empty part of the sidebar; closes from the button at the top.
  */
 export function Sidebar() {
-  const [isOpen, setIsOpen] = useState(false)
+  const sidebarState = useSidebarState()
+  const isOpen = sidebarState?.isOpen ?? false
+  const setIsOpen = sidebarState?.setIsOpen
   const logoButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
   function handleEmptySpaceClick(event: MouseEvent<HTMLElement>) {
     if (isOpen) return
     if (event.target instanceof Element && event.target.closest('a, button')) return
-    setIsOpen(true)
+    setIsOpen?.(true)
   }
 
   // The logo button hides itself once open, so focus moves to the close button.
   function openFromButton() {
-    flushSync(() => setIsOpen(true))
+    flushSync(() => setIsOpen?.(true))
     closeButtonRef.current?.focus()
   }
 
   // The close button disappears, so focus returns to the logo button.
   function close() {
-    flushSync(() => setIsOpen(false))
+    flushSync(() => setIsOpen?.(false))
     logoButtonRef.current?.focus()
   }
 

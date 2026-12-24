@@ -22,7 +22,7 @@
     background: var(--color-bg-inverse);
     color: var(--color-text-inverse);
     cursor: e-resize; // a click on empty space opens it
-    transition: width var(--motion-duration-slow) var(--motion-ease-out);
+    transition: width var(--motion-duration-sidebar) var(--motion-ease-sidebar);
 
     &[data-open='true'] {
       width: var(--sidebar-w);

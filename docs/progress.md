@@ -6,6 +6,7 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 ## Approved plan
 
+- 2026-12-24: animate the desktop FaithLink Home hero stats card between collapsed (right) and expanded (bottom, full width) positions in step with the sidebar (420ms, `cubic-bezier(0.22, 1, 0.36, 1)`, down-then-stretch-left on open, exact reverse on close, smooth mid-flight reversal, short fade for reduced motion, mobile completely unchanged). File accounting (9): edit `src/styles/tokens.css`, `src/features/app-shell/app-shell.tsx`, `src/features/app-shell/sidebar.tsx`, `src/features/app-shell/sidebar.scss`, `src/features/home/focus-banner.tsx`, `src/features/home/focus-banner.test.tsx`, and `docs/progress.md`; create `src/features/app-shell/sidebar-state.tsx` and `src/features/home/use-hero-stats-motion.ts`. Validate focused tests, typecheck, lint, build, required reviews, and browser inspection if available.
 - 2026-12-24: owner asked to merge the two root agent files without duplicates and commit our documentation changes. File accounting (3): edit `AGENTS.md` and `docs/progress.md`; delete `AGENT.md`. Keep unrelated Home heading edits unstaged.
 - 2026-12-23: owner confirmed rankings and leaderboards are part of FaithLink, requested placing the concise project overview in `AGENT.md`, and added planned offline-first IndexedDB storage/sync and local LAN/WAN user connectivity. File accounting (2): edit `AGENT.md` and `docs/progress.md`. Validate with `git diff` and link checks; no application tests needed for docs-only edits. No commit or push.
 

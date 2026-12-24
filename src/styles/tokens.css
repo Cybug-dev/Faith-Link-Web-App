@@ -448,6 +448,7 @@
   --motion-duration-fast: 150ms;
   --motion-duration-base: 200ms;
   --motion-duration-slow: 300ms;
+  --motion-duration-sidebar: 420ms;
   --motion-duration-shimmer: 1200ms;
   --motion-duration-glow: 500ms;
   /* Loading screen only (owner): slow, calm loops; they stop under reduced motion. */
@@ -455,6 +456,7 @@
   --motion-duration-sweep: 1400ms; /* the small amber bar under the name */
   --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --motion-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-sidebar: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-photo-zoom: 1.06; /* photo scale on hover in clickable photo cards (owner) */
   --motion-lift: -2px; /* how far a card or button rises on hover */
 

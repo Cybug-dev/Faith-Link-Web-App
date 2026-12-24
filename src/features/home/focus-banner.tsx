@@ -5,6 +5,7 @@ import { useComingSoon } from '@/components/coming-soon/coming-soon-context'
 import { cn } from '@/lib/cn'
 import type { ActivitySummary, BannerAction, FeaturedContent } from './focus-banner-types'
 import { FlameIcon, LevelIcon, StarIcon } from './stat-icons'
+import { useHeroStatsMotion } from './use-hero-stats-motion'
 
 const statusTones = {
   amber: 'bg-(--color-focus-tag-bg) text-(--color-focus-tag-text)',
@@ -79,10 +80,12 @@ function FeaturedAction({ action }: { action: BannerAction }) {
 export function FocusBanner({ featured, summary }: { featured: FeaturedContent | null; summary: ActivitySummary }) {
   const featureTitleId = useId()
   const summaryTitleId = useId()
+  const { containerRef, bannerRef, articleContentRef, cardRef } = useHeroStatsMotion()
 
   return (
-    <div className="@container/hero">
+    <div ref={containerRef} className="@container/hero">
       <section
+        ref={bannerRef}
         aria-label="Featured content and your activity"
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Native horizontal scrolling needs keyboard focus.
         tabIndex={0}
@@ -93,24 +96,27 @@ export function FocusBanner({ featured, summary }: { featured: FeaturedContent |
           className="relative isolate flex min-h-(--hero-min-h-sm) min-w-0 snap-start flex-col items-start justify-center overflow-hidden rounded-lg border border-(--color-banner-border) bg-inverse p-5 text-fg-inverse shadow-(--elevation-banner) after:absolute after:inset-0 after:-z-10 after:bg-(image:--gradient-photo-left) @min-[37.5rem]/hero:static @min-[37.5rem]/hero:isolation-auto @min-[37.5rem]/hero:min-h-0 @min-[37.5rem]/hero:overflow-visible @min-[37.5rem]/hero:rounded-none @min-[37.5rem]/hero:border-0 @min-[37.5rem]/hero:bg-transparent @min-[37.5rem]/hero:p-0 @min-[37.5rem]/hero:shadow-none"
         >
           {featured?.image && <BannerPhoto image={featured.image} priority />}
-          {featured?.status && (
-            <p className={cn('mb-3 max-w-full rounded-(--round-chip) px-3 py-1 text-metadata font-bold uppercase tracking-(--ls-wide) shadow-(--elevation-xs) [overflow-wrap:anywhere]', statusTones[featured.status.tone])}>
-              {featured.status.label}
-            </p>
-          )}
-          <h2 id={featureTitleId} className="text-(length:--type-2xl) leading-(--type-2xl-lh) font-extrabold tracking-(--ls-tight) [overflow-wrap:anywhere] tablet:text-(length:--type-3xl) tablet:leading-(--type-3xl-lh)">
-            {featured?.title ?? 'Nothing featured yet'}
-          </h2>
-          {featured?.quote && (
-            <blockquote className="mt-3 max-w-(--w-reading) border-s-2 border-(--color-verse-rule-on-photo) ps-3">
-              <p className="line-clamp-1 text-body-sm leading-(--featured-verse-line-height) text-(--color-text-verse-on-photo) italic @min-[37.5rem]/hero:line-clamp-2">&ldquo;{featured.quote.text}&rdquo;</p>
-              <cite className="mt-1 block text-metadata font-semibold text-(--color-verse-ref-on-photo) not-italic">{featured.quote.reference}</cite>
-            </blockquote>
-          )}
-          {(!featured || featured.detail) && <p className="mt-3 text-body-sm text-fg-inverse [overflow-wrap:anywhere]">{featured ? featured.detail : 'New events and lessons will appear here.'}</p>}
-          {featured?.action && <div className="mt-4 max-w-full tablet:mt-5"><FeaturedAction action={featured.action} /></div>}
+          <div ref={articleContentRef} className="flex min-w-0 max-w-full flex-col items-start justify-center">
+            {featured?.status && (
+              <p className={cn('mb-3 max-w-full rounded-(--round-chip) px-3 py-1 text-metadata font-bold uppercase tracking-(--ls-wide) shadow-(--elevation-xs) [overflow-wrap:anywhere]', statusTones[featured.status.tone])}>
+                {featured.status.label}
+              </p>
+            )}
+            <h2 id={featureTitleId} className="text-(length:--type-2xl) leading-(--type-2xl-lh) font-extrabold tracking-(--ls-tight) [overflow-wrap:anywhere] tablet:text-(length:--type-3xl) tablet:leading-(--type-3xl-lh)">
+              {featured?.title ?? 'Nothing featured yet'}
+            </h2>
+            {featured?.quote && (
+              <blockquote className="mt-3 max-w-(--w-reading) border-s-2 border-(--color-verse-rule-on-photo) ps-3">
+                <p className="line-clamp-1 text-body-sm leading-(--featured-verse-line-height) text-(--color-text-verse-on-photo) italic @min-[37.5rem]/hero:line-clamp-2">&ldquo;{featured.quote.text}&rdquo;</p>
+                <cite className="mt-1 block text-metadata font-semibold text-(--color-verse-ref-on-photo) not-italic">{featured.quote.reference}</cite>
+              </blockquote>
+            )}
+            {(!featured || featured.detail) && <p className="mt-3 text-body-sm text-fg-inverse [overflow-wrap:anywhere]">{featured ? featured.detail : 'New events and lessons will appear here.'}</p>}
+            {featured?.action && <div className="mt-4 max-w-full tablet:mt-5"><FeaturedAction action={featured.action} /></div>}
+          </div>
         </article>
         <section
+          ref={cardRef}
           aria-labelledby={summaryTitleId}
           className="relative isolate flex min-h-(--hero-min-h-sm) min-w-0 snap-start flex-col justify-between gap-3 overflow-hidden rounded-lg border border-(--color-panel-night-border) bg-(--color-panel-night-bg) p-5 text-fg-inverse shadow-(--elevation-panel-night) after:absolute after:inset-0 after:-z-10 after:bg-scrim-photo @min-[37.5rem]/hero:min-h-0 @min-[37.5rem]/hero:rounded-md @min-[37.5rem]/hero:backdrop-blur-(--blur-glass) @min-[37.5rem]/hero:after:hidden"
         >

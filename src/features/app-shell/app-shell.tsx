@@ -12,6 +12,7 @@ import { PRIMARY_NAV } from './nav-items'
 import { PageTransition } from './page-transition'
 import { useViewer } from './use-viewer'
 import { Sidebar } from './sidebar'
+import { SidebarStateProvider } from './sidebar-state'
 import './app-shell.scss'
 
 const PROFILE_NAME_MAX_LENGTH = 12
@@ -72,7 +73,8 @@ export function AppShell() {
   }, [])
 
   return (
-    <div className="app-shell" data-home={pathname === '/home' || pathname === '/home/'}>
+    <SidebarStateProvider>
+      <div className="app-shell" data-home={pathname === '/home' || pathname === '/home/'}>
       <Sidebar />
 
       <header className="topbar" aria-label="Application header" data-scrolled={isScrolled}>
@@ -152,5 +154,6 @@ export function AppShell() {
         </ul>
       </nav>
     </div>
+    </SidebarStateProvider>
   )
 }
