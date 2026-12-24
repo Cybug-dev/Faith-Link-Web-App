@@ -14,9 +14,9 @@
     align-items: center;
     gap: var(--space-1);
     padding: var(--space-2);
-    border: var(--border-width) solid var(--badge-border);
+    border: 0;
     border-radius: var(--round-tile);
-    background: var(--badge-bg);
+    background: transparent;
     text-align: center;
   }
 

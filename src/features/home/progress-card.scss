@@ -5,6 +5,10 @@
 .progress {
   @include card;
 
+  border: 0;
+  background: color-mix(in srgb, var(--color-bg-surface) 72%, var(--color-bg-canvas));
+  box-shadow: none;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
@@ -148,7 +152,6 @@
 
   .badges {
     padding-top: var(--space-5);
-    border-top: var(--border-width) solid var(--color-border-row);
   }
 
   .badges-head {

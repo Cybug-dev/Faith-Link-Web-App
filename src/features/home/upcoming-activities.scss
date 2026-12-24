@@ -5,6 +5,10 @@
 .upcoming {
   @include card;
 
+  border: 0;
+  background: var(--color-bg-surface);
+  box-shadow: none;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -36,7 +40,7 @@
     padding-block: var(--space-4);
 
     & + .upcoming-row {
-      border-top: var(--border-width) solid var(--color-border-row);
+      border-top: var(--border-width) solid color-mix(in srgb, var(--color-border-subtle) 55%, transparent);
     }
   }
 

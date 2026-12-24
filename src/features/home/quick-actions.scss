@@ -57,10 +57,10 @@
     gap: var(--space-2);
     width: 100%;
     padding: calc(var(--space-2) + 1px) var(--space-3);
-    border: var(--border-width) solid var(--color-border-card);
+    border: 0;
     border-radius: var(--round-tile);
     background: var(--color-bg-surface);
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+    box-shadow: none;
     color: var(--color-card-title);
     font: inherit;
     text-align: start;

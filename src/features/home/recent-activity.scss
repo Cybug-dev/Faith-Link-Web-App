@@ -4,6 +4,11 @@
 .recent {
   @include card;
 
+  border: 0;
+  box-shadow: none;
+
+  .card-head-divided { border-bottom: 0; }
+
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
