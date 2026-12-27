@@ -1,4 +1,4 @@
-import { Calendar, Clock } from 'lucide-react'
+import { Calendar } from 'lucide-react'
 import { useComingSoon } from '@/components/coming-soon/coming-soon-context'
 import { Button } from '@/components/ui/button'
 import { CardHead } from './card-head'
@@ -22,12 +22,12 @@ export function UpcomingActivities({ activities }: { activities: ActivityItem[] 
         <p className="upcoming-empty">Nothing planned yet. Your church’s next events will show here.</p>
       ) : (
         <ul className="upcoming-list">
-          {activities.map((activity) => {
+          {activities.map((activity, index) => {
             const canJoin = activity.action === 'join'
             return (
-              <li key={activity.id} className="upcoming-row">
-                <span className={canJoin ? 'date-tile' : 'date-tile date-tile-quiet'}>
-                  <span className="date-tile-month">{activity.month}</span>{' '}
+              <li key={activity.id} className={`upcoming-row${index === 0 ? ' upcoming-row-featured' : ''}`}>
+                <span className="upcoming-date-mark" aria-label={`${activity.month} ${activity.day}`}>
+                  <span className="date-tile-month">{activity.month}</span>
                   <span className="date-tile-day">{activity.day}</span>
                 </span>
                 <div className="upcoming-text">
@@ -37,15 +37,7 @@ export function UpcomingActivities({ activities }: { activities: ActivityItem[] 
                       {activity.status.label}
                     </span>
                   </div>
-                  <p className="upcoming-meta">
-                    <span className="upcoming-time">
-                      <Clock aria-hidden className="upcoming-time-icon" />
-                      {activity.when}
-                    </span>
-                    <span aria-hidden className="upcoming-meta-dot" />
-                    <span className="visually-hidden">, </span>
-                    <span className="upcoming-place">{activity.place}</span>
-                  </p>
+                  <p className="upcoming-meta">{activity.when}<span aria-hidden="true"> · </span>{activity.place}</p>
                 </div>
                 <Button
                   variant={canJoin ? 'solid' : 'soft'}
@@ -54,7 +46,7 @@ export function UpcomingActivities({ activities }: { activities: ActivityItem[] 
                   aria-label={`${canJoin ? 'Join' : 'View'} ${activity.title}`}
                   onClick={() => showComingSoon(canJoin ? 'Joining events' : 'Event details')}
                 >
-                  {canJoin ? 'Join' : 'View'}
+                  {canJoin ? 'Join →' : 'View →'}
                 </Button>
               </li>
             )

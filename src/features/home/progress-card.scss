@@ -72,7 +72,8 @@
     color: var(--color-card-title);
     font-size: var(--type-xl);
     line-height: 1;
-    font-weight: var(--weight-extrabold);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--ls-tight);
     font-variant-numeric: tabular-nums;
 
     @include tablet {
@@ -110,6 +111,7 @@
     gap: var(--space-3);
     font-size: var(--type-xs);
     line-height: var(--type-xs-lh);
+    font-variant-numeric: tabular-nums;
   }
 
   .stat-label {
@@ -146,7 +148,7 @@
   .stat-value {
     margin: 0;
     color: var(--color-card-title);
-    font-weight: var(--weight-bold);
+    font-weight: var(--weight-semibold);
     font-variant-numeric: tabular-nums;
   }
 
@@ -172,7 +174,8 @@
     color: var(--color-card-title);
     font-size: var(--type-xs);
     line-height: var(--type-xs-lh);
-    font-weight: var(--weight-bold);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--ls-tight);
   }
 
   .badges-empty {

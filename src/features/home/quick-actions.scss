@@ -135,7 +135,8 @@
   .quick-title {
     font-size: var(--type-xs);
     line-height: var(--type-xs-lh);
-    font-weight: var(--weight-bold);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--ls-tight);
     color: var(--color-card-title);
     transition: color var(--motion-duration-fast) var(--motion-ease-standard);
 
@@ -152,7 +153,7 @@
   .quick-hint {
     font-size: var(--type-meta);
     line-height: var(--type-meta-lh);
-    color: var(--color-card-muted);
+    color: var(--color-text-muted);
 
     @include tablet {
       font-size: var(--type-xs);
