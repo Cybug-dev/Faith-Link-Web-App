@@ -6,6 +6,8 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 ## Approved plan
 
+- 2026-12-29: Local frontend/backend development wiring: point ignored local files to the verified development branch and localhost API, keep production values out of the local startup path, add fail-closed checks before local servers start, and document the separate Neon Auth dependency. File accounting (11 across repositories): backend `.env.local`, `.env.production.local` (move), `.gitignore`, `package.json`, `scripts/verify-local-env.mjs`, `.agents/working.md`, `docs/AI/DECISIONS.md`; frontend `.env.local`, `package.json`, `scripts/verify-local-env.mjs`, this record. Verify with negative guard checks and diff review; no external Neon change or production migration.
+
 - 2026-12-29: Milestone 2 approved: replace sample Lessons with real accessible lesson discovery, reading, revision-specific resume/completion, and linked quiz navigation. Inspect backend contract first; add a typed lesson API client, reader route/component, state tests, and update this record. Preserve existing shell and visual tokens. Validate focused tests, frontend typecheck, and diff. Backend owns global/church access and immutable revisions; no production migrations.
 
 - 2026-12-29: Owner directed a concise communication rule in both repositories: explain an important concept plainly with FaithLink context, then name its programming term. File accounting (5 across repositories): edit backend `AGENTS.md`, `.agents/working.md`, `docs/AI/DECISIONS.md`; edit frontend `AGENTS.md` and this record. Review documentation diffs; no application tests or commit requested.
@@ -39,6 +41,8 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 - 2026-11-21: owner approved consolidating records in this file; preserve useful working-log details, update agent instructions, and remove the duplicate log. File accounting: edit AGENTS.md and docs/progress.md; delete working.md (3 files total). Validate the diff and references; no application tests needed for documentation-only changes. No commit authorized.
 
 ## Done
+
+- Local development safety (2026-12-29): frontend API remains localhost:8787; its ignored Auth URL is cleared so it cannot sign in through production. The local startup guard rejects missing or non-development Auth. Backend local env now targets the verified development `faithlink_test`; production-targeted values were moved to an ignored backup. Both startup commands currently fail closed because development branch Neon Auth is disabled; owner approval is pending for branch-only Auth. No external resource or production data changed.
 
 - Milestone 2 learner UI (2026-12-29): replaced sample Lessons with authenticated API browsing, dynamic filters, a section reader with saved resume and explicit completion, and a linked quiz player. Focused frontend tests 4/4, typecheck, focused lint, and production build passed; visual browser review and deployed API wiring remain unverified. Backend guarded learning test passed; no production migration was run. Global lesson authoring remains closed until platform-admin authority exists.
 
