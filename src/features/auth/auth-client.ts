@@ -190,15 +190,15 @@ export const authClient: AuthClient = {
       name: (user as { name?: string | null }).name ?? null,
     };
   },
-  // The SDK puts the JWT on the session and refreshes it before it expires.
+  // A session token is opaque; the JWT endpoint signs a bearer token for our API.
   getApiToken: async () => {
-    let result: Awaited<ReturnType<NeonClient["getSession"]>>;
+    let result: Awaited<ReturnType<NeonClient["token"]>>;
     try {
-      result = await getNeon().getSession();
+      result = await getNeon().token();
     } catch (error) {
       throw toAuthError(error);
     }
     if (result.error) throw new AuthError("UNKNOWN");
-    return result.data?.session?.token ?? null;
+    return result.data?.token ?? null;
   },
 };
