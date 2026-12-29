@@ -59,6 +59,9 @@ export const fakeAuthClient: AuthClient = {
   },
   async resendVerificationCode() {},
   async signInWithGoogle() {},
+  async signOut() {
+    fakeSession.reset()
+  },
   async requestPasswordReset({ email }) {
     failOnErrorEmail(email)
   },

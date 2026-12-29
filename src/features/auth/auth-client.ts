@@ -29,6 +29,8 @@ export type AuthClient = {
   resendVerificationCode(input: { email: string }): Promise<void>;
   /** Starts the redirect to Google: resolves once the browser is on its way, rejects if it could not start. */
   signInWithGoogle(): Promise<void>;
+  /** Revokes the Neon Auth browser session; rejects when the server does not confirm sign-out. */
+  signOut(): Promise<void>;
   /** Always resolves for a well-formed email, even an unknown one (anti-enumeration). */
   requestPasswordReset(input: { email: string }): Promise<void>;
   /** Checks a reset code without using it up, so the new-password step only appears for a valid code. */
@@ -166,6 +168,14 @@ export const authClient: AuthClient = {
       // Better Auth reports a failed start in the result instead of throwing.
       if (result.error) throw new AuthError("UNKNOWN");
     }),
+  signOut: async () => {
+    try {
+      const result = await getNeon().signOut();
+      if (result.error) throw result.error;
+    } catch (error) {
+      throw toAuthError(error);
+    }
+  },
   requestPasswordReset: ({ email }) =>
     call((c) =>
       c.emailOtp.sendVerificationOtp({ email, type: "forget-password" }),

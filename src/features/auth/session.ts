@@ -8,10 +8,12 @@ const SESSION_TIMEOUT_MS = 8000
 export type SessionState = { isSignedIn: boolean; isNewAccount: boolean }
 
 const SIGNED_OUT: SessionState = { isSignedIn: false, isNewAccount: false }
+const SIGN_OUT_STORAGE_KEY = 'faithlink.auth.signedOut'
 
 let cached: Promise<SessionState> | null = null
 /** The last definite answer, readable without waiting (cleared with the cache). */
 let known: SessionState | undefined
+let generation = 0
 
 function toState(session: AuthSession | null): SessionState {
   if (!session) return SIGNED_OUT
@@ -33,8 +35,10 @@ function withTimeout<T>(promise: Promise<T>): Promise<T> {
  */
 export function getSessionState(): Promise<SessionState> {
   if (cached) return cached
+  const checkGeneration = generation
   const attempt = withTimeout(authClient.getSession()).then(
     (session) => {
+      if (checkGeneration !== generation) return SIGNED_OUT
       const state = toState(session)
       if (cached === attempt) known = state
       return state
@@ -55,6 +59,28 @@ export function peekSessionState(): SessionState | undefined {
 
 /** Call right after signing in or out, so the next guard asks again instead of using the old answer. */
 export function forgetSessionState(): void {
+  generation += 1
   cached = null
   known = undefined
+}
+
+/** Forget this tab's route answer and tell other FaithLink tabs to leave protected screens. */
+export function completeSignOut(): void {
+  forgetSessionState()
+  try {
+    localStorage.setItem(SIGN_OUT_STORAGE_KEY, globalThis.crypto?.randomUUID?.() ?? String(Date.now()))
+  } catch {
+    // Storage can be disabled; the server session and this tab are already signed out.
+  }
+}
+
+/** React to a successful sign-out in another tab; the caller replaces its protected view. */
+export function listenForSignOut(onSignOut: () => void): () => void {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== SIGN_OUT_STORAGE_KEY || !event.newValue) return
+    forgetSessionState()
+    onSignOut()
+  }
+  window.addEventListener('storage', onStorage)
+  return () => window.removeEventListener('storage', onStorage)
 }

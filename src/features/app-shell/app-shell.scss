@@ -310,7 +310,10 @@
   .profile-button {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-3);
+    min-width: var(--control-h-md);
+    min-height: var(--control-h-md);
     padding: 0;
     border: 0;
     border-radius: var(--round-full);
@@ -322,6 +325,7 @@
 
     // Desktop (Stitch premium board): avatar and name on the bar itself, no pill.
     @include desktop {
+      justify-content: flex-start;
       &:hover .profile-name {
         color: var(--color-card-link-hover);
       }
@@ -563,4 +567,41 @@
   @media (prefers-reduced-motion: reduce) {
     .dock-item { transition: color 120ms ease-out; }
   }
+}
+
+// Base UI portals the account menu to the document, outside .app-shell.
+.profile-menu-positioner { z-index: var(--z-overlay); }
+
+.profile-menu {
+  min-width: 11rem;
+  max-width: calc(100vw - 2 * var(--page-margin));
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border-card);
+  border-radius: var(--round-tile);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-raised);
+  outline: none;
+}
+
+.profile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--control-h-md);
+  padding-inline: var(--space-3);
+  border-radius: var(--round-sm);
+  color: var(--color-text-primary);
+  font-size: var(--type-sm);
+  cursor: pointer;
+
+  svg { width: var(--icon-sm); height: var(--icon-sm); }
+  &[data-highlighted], &:focus-visible { background: var(--color-bg-subtle); outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: calc(-1 * var(--focus-ring-width)); }
+  &[data-disabled] { opacity: 0.6; cursor: wait; }
+}
+
+.profile-menu-error {
+  margin: var(--space-2) var(--space-3);
+  color: var(--color-danger-text);
+  font-size: var(--type-xs);
 }
