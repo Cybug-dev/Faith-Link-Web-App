@@ -1,7 +1,6 @@
 import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Select } from '@/components/ui/select'
-import { LESSON_CATEGORIES, type LessonCategory } from './lessons-types'
 import './lesson-filters.scss'
 
 export const ALL_TOPICS = ''
@@ -12,8 +11,9 @@ type LessonFiltersProps = {
   topic: string
   topics: readonly string[]
   onTopicChange: (topic: string) => void
-  category: LessonCategory | null
-  onCategoryChange: (category: LessonCategory | null) => void
+  category: string | null
+  categories: readonly string[]
+  onCategoryChange: (category: string | null) => void
 }
 
 export function LessonFilters({
@@ -23,11 +23,12 @@ export function LessonFilters({
   topics,
   onTopicChange,
   category,
+  categories,
   onCategoryChange,
 }: LessonFiltersProps) {
-  const chips: { label: string; value: LessonCategory | null }[] = [
+  const chips: { label: string; value: string | null }[] = [
     { label: 'All', value: null },
-    ...LESSON_CATEGORIES.map((value) => ({ label: value, value })),
+    ...categories.map((value) => ({ label: value, value })),
   ]
 
   return (

@@ -49,6 +49,18 @@ const pageRoutes: RouteObject[] = [
               Component: (await loadOrReload(() => import('@/features/lessons/lessons-page'))).LessonsPage,
             }),
           },
+          {
+            path: '/lessons/:lessonId',
+            lazy: async () => ({
+              Component: (await loadOrReload(() => import('@/features/lessons/lesson-reader-page'))).LessonReaderPage,
+            }),
+          },
+          {
+            path: '/quizzes/:churchId/:quizId',
+            lazy: async () => ({
+              Component: (await loadOrReload(() => import('@/features/lessons/lesson-quiz-page'))).LessonQuizPage,
+            }),
+          },
         ],
       },
     ],

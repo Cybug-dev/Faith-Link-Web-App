@@ -6,6 +6,8 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 ## Approved plan
 
+- 2026-12-29: Milestone 2 approved: replace sample Lessons with real accessible lesson discovery, reading, revision-specific resume/completion, and linked quiz navigation. Inspect backend contract first; add a typed lesson API client, reader route/component, state tests, and update this record. Preserve existing shell and visual tokens. Validate focused tests, frontend typecheck, and diff. Backend owns global/church access and immutable revisions; no production migrations.
+
 - 2026-12-29: Owner directed a concise communication rule in both repositories: explain an important concept plainly with FaithLink context, then name its programming term. File accounting (5 across repositories): edit backend `AGENTS.md`, `.agents/working.md`, `docs/AI/DECISIONS.md`; edit frontend `AGENTS.md` and this record. Review documentation diffs; no application tests or commit requested.
 
 - 2026-12-27: owner authorized committing the Upcoming Events Tailwind redesign and pushing `main` to `origin/main` for production, including three earlier local commits. File accounting (1): edit this record with verification and push outcome. Recheck the final build and diff, commit the four pending redesign paths, then push without force. No new source changes or dependencies.
@@ -37,6 +39,8 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 - 2026-11-21: owner approved consolidating records in this file; preserve useful working-log details, update agent instructions, and remove the duplicate log. File accounting: edit AGENTS.md and docs/progress.md; delete working.md (3 files total). Validate the diff and references; no application tests needed for documentation-only changes. No commit authorized.
 
 ## Done
+
+- Milestone 2 learner UI (2026-12-29): replaced sample Lessons with authenticated API browsing, dynamic filters, a section reader with saved resume and explicit completion, and a linked quiz player. Focused frontend tests 4/4, typecheck, focused lint, and production build passed; visual browser review and deployed API wiring remain unverified. Backend guarded learning test passed; no production migration was run. Global lesson authoring remains closed until platform-admin authority exists.
 
 - Communication guidance (2026-12-29): updated both repositories' `AGENTS.md` to explain important FaithLink ideas plainly before naming the technical term and stating product impact. Documentation diffs checked; no application tests or commit requested.
 
