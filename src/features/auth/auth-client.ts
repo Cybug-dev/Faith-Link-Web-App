@@ -57,7 +57,7 @@ export type AuthSession = {
 const AFTER_SIGN_IN_PATH = "/home";
 
 const createNeon = (url: string) =>
-  createAuthClient(url, { adapter: BetterAuthVanillaAdapter() });
+  createAuthClient(url, { adapter: BetterAuthVanillaAdapter({ fetchOptions: { credentials: "include" } }) });
 type NeonClient = ReturnType<typeof createNeon>;
 let neon: NeonClient | null = null;
 
@@ -200,15 +200,32 @@ export const authClient: AuthClient = {
       name: (user as { name?: string | null }).name ?? null,
     };
   },
-  // A session token is opaque; the JWT endpoint signs a bearer token for our API.
+  // Neon can expose the JWT in session data or its response header; opaque sessions need /token.
   getApiToken: async () => {
-    let result: Awaited<ReturnType<NeonClient["token"]>>;
     try {
-      result = await getNeon().token();
+      let headerToken: string | null = null;
+      const client = getNeon();
+      const session = await client.getSession({
+        fetchOptions: {
+          onSuccess: (ctx) => {
+            headerToken = ctx.response.headers.get("set-auth-jwt");
+          },
+        },
+      });
+      if (session.error) throw session.error;
+      if (!session.data?.session) return null;
+      for (const token of [headerToken, session.data.session.token]) {
+        if (typeof token === "string" && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) return token;
+      }
+      const result = await client.token();
+      if (result.error) throw result.error;
+      const token = result.data?.token;
+      if (typeof token !== "string" || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) throw new AuthError("UNKNOWN");
+      return token;
     } catch (error) {
-      throw toAuthError(error);
+      const failure = toAuthError(error);
+      failure.cause = error;
+      throw failure;
     }
-    if (result.error) throw new AuthError("UNKNOWN");
-    return result.data?.token ?? null;
   },
 };

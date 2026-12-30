@@ -36,9 +36,16 @@ export async function apiRequest<T>(path: string, { method = 'GET', body, query,
     if (value !== undefined && value !== '') url.searchParams.set(key, String(value))
   }
 
-  const token = await authClient.getApiToken().catch(() => null)
-  const headers: Record<string, string> = {}
-  if (token) headers.Authorization = `Bearer ${token}`
+  let token: string | null
+  try {
+    token = await authClient.getApiToken()
+  } catch (cause) {
+    const error = new ApiError(0, 'AUTH_TOKEN', 'We could not confirm your sign-in. Please try again. If this continues, sign out and sign in again.')
+    error.cause = cause
+    throw error
+  }
+  if (!token?.trim()) throw new ApiError(401, 'SESSION_REQUIRED', 'Please sign in again to continue.')
+  const headers: Record<string, string> = { Authorization: `Bearer ${token}` }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
 
   let response: Response

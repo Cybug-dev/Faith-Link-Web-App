@@ -50,6 +50,8 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 ## Done
 
+- Production learning release (2026-12-30): backend migration applied atomically and Neon API deployment 13 active. Hosted compiled Auth/API URLs, signed /token code and learner chunks verified; live health 200, protected routes 401 without token, hosted-origin CORS preflight 204. No frontend code/settings changed. Signed-in owner browser acceptance pending; production contains zero lessons, so content reading/completion/quiz checks need published content. Guarded backend regression rerun hit test DB connection timeout. JWT revocation remains follow-up.
+
 - Git production branch checkpoint (2026-12-30): backend and frontend `origin/main` were pushed and remote heads verified; both working trees were clean. This was a Git push only. Production `neondb` still lacks the new lesson and quiz tables, and no Neon migration or API deploy ran. The next production release and JWT revocation tasks are listed below.
 
 - Account menu and sign-out (2026-12-29): the signed-in profile initials open a Base UI account menu with a real Log out action on mobile and desktop. The client checks Neon's sign-out response, leaves the menu open with a retryable error on failure, and clears route session state plus notifies other tabs only after confirmed success; the current tab returns to Sign in. Session checks started before sign-out cannot restore an old signed-in answer. Focused tests 21/21, TypeScript, focused lint, and production build passed. Security limit: an already issued JWT remains valid for about 15 minutes after Neon sign-out because the backend validates signed JWTs without checking revocation; instant replay prevention requires backend work.
@@ -169,3 +171,9 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 - Design exploration (2026-11-21): generated mobile Home, Lessons and Church concept saved in docs/ui/reference-images/faithlink-mobile-concept-amber-v1.png; inspiration only, not approved for implementation. Owner prefers expressive illustrated mobile UI; Stitch set aside; redesign and Tailwind migration remain in planning.
 - Design exploration (2026-11-21): second mobile concept uses photo-led cards and warm amber surfaces, inspired by the first four references; saved as docs/ui/reference-images/faithlink-mobile-concept-photo-v2.png, awaiting owner feedback.
+
+- 2026-12-30 authorized auth fix: send cross-origin session credentials explicitly; prefer signed session/header JWT and retain /token fallback for opaque sessions; stop protected API calls on token failure/missing session. File accounting (5): auth-client.ts, auth-client.test.ts, api-client.ts, api-client.test.ts, docs/progress.md. Validate focused regressions, typecheck, lint/build; no dependencies or backend protection changes.
+
+- Auth fix verification (2026-12-30): 13 focused tests passed; TypeScript, focused lint and production build passed (existing bundle-size warning). TypeScript reviewer found no blocking issue. Token errors retain their cause without exposing internals in UI; no anonymous protected request is sent. Local source updated only, no commit/push/Vercel deploy. Original browser failure remains unverified; third-party cookie blocking cannot be fixed by credentials mode alone.
+
+- 2026-12-30 owner confirmed local Lessons works after restoring guarded background API. Owner authorized committing the pending auth fix and release records in both repositories; no push requested. Next: publish frontend token fix and verify hosted member acceptance; reading/completion/quiz need published content. Intermittent DB/login slowness and backend JWT revocation remain follow-up.

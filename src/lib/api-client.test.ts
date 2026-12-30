@@ -1,4 +1,4 @@
-import { fakeSession } from '@/test/fake-auth-client'
+import { fakeAuthClient, fakeSession } from '@/test/fake-auth-client'
 import { ApiError, apiRequest } from './api-client'
 
 function respond(status: number, body: unknown) {
@@ -6,8 +6,12 @@ function respond(status: number, body: unknown) {
 }
 
 describe('apiRequest', () => {
-  beforeEach(() => vi.stubEnv('VITE_API_BASE_URL', 'http://api.test'))
+  beforeEach(() => {
+    vi.stubEnv('VITE_API_BASE_URL', 'http://api.test')
+    fakeSession.signIn()
+  })
   afterEach(() => {
+    vi.restoreAllMocks()
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
   })
@@ -41,4 +45,21 @@ describe('apiRequest', () => {
     vi.stubEnv('VITE_API_BASE_URL', '')
     await expect(apiRequest('/api/me')).rejects.toMatchObject({ code: 'CONFIG' })
   })
+  it('does not call the API when token retrieval fails and retains the cause', async () => {
+    const cause = new Error('Auth service unavailable')
+    vi.spyOn(fakeAuthClient, 'getApiToken').mockRejectedValueOnce(cause)
+    const fetchMock = respond(200, {})
+    vi.stubGlobal('fetch', fetchMock)
+    await expect(apiRequest('/api/lessons')).rejects.toMatchObject({ status: 0, code: 'AUTH_TOKEN', cause })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('asks for sign-in without sending an anonymous protected request', async () => {
+    fakeSession.reset()
+    const fetchMock = respond(200, {})
+    vi.stubGlobal('fetch', fetchMock)
+    await expect(apiRequest('/api/lessons')).rejects.toMatchObject({ status: 401, code: 'SESSION_REQUIRED' })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
 })
