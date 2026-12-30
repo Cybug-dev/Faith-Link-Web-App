@@ -6,6 +6,8 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 ## Approved plan
 
+- 2026-12-29: Owner requested both repositories' committed changes pushed to production Git main and a next-chat handoff. File accounting (4 documentation files across repositories): backend `.agents/working.md`, `docs/AI/DECISIONS.md`, `docs/AI/NEXT_TASKS.md`; frontend this record. Fetch/review both outgoing histories and secret patterns, record production schema gap and next tasks, commit the documentation, then push origin/main in both repositories. No Neon production migration or deploy is included because the production database lacks the new lesson and quiz tables.
+
 - 2026-12-29: Add a real account menu to the signed-in profile initials. File accounting (9 frontend files): edit this record, `src/features/auth/auth-client.ts`, `auth-client.test.ts`, `session.ts`, `session.test.ts`, `src/test/fake-auth-client.ts`, and `src/features/app-shell/app-shell.tsx`, `app-shell.scss`, `app-shell.test.tsx`. Reuse Base UI Menu and existing header tokens; call and check Neon Auth sign-out, preserve the signed-in state when it fails, clear local route state and notify other tabs only after success, then replace history with Sign in. Test keyboard/menu behavior, sign-out success/failure, cross-tab handling, focused lint/typecheck, and review the diff. Frontend-only sign-out cannot immediately revoke an issued 15-minute stateless JWT; report this backend limitation rather than claiming instant bearer revocation.
 
 - 2026-12-29: Repair signed-in local lesson requests. A development account now exists, and direct Auth `/token` produces a JWT accepted by the unchanged backend; the frontend currently forwards an opaque session token. File accounting: frontend `src/features/auth/auth-client.ts`, focused auth regression test, and this record; backend `.agents/working.md` and `docs/AI/DECISIONS.md`. Write the focused regression test first, switch to the JWT endpoint, run focused tests/typecheck and a signed-in local API check, then review and commit. Keep the generated credential only in the ignored backend `.env.local`.
@@ -135,6 +137,9 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 ## Next
 
+- Production learning release: production `neondb` lacks lesson revision/progress and quiz snapshot tables. Review and apply the required migration, deploy the matching Neon API, verify hosted Auth/API environment variables, then test the full signed-in lesson flow. Pushing Git main does not perform these steps.
+- Backend logout revocation: previously issued JWTs remain accepted for about 15 minutes after Neon Auth sign-out; design server-side validation and test replay rejection before claiming immediate token invalidation.
+
 - Verify the selected fallback frontend origin in backend CORS and Neon Auth settings before relying on API requests or sign-in on a new port; these settings were intentionally not changed in the frontend-only fallback task.
 - Next shared components, one at a time: polish Select to match Input (navy focus / shared field language), then card/container patterns and navigation / coming-soon, using the approved illustrated mobile concept and the shared shadcn foundation; migrate affected SCSS and file ownership with each component. Home heading pieces (HomeSection, SectionLink, CardHead) are done; continue with badge-list / Home cards as capacity allows.
 - Sidebar art: replace the SVG stand-in if the owner supplies the image.
@@ -142,9 +147,9 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 - Home: swap sample data for the API (and WebSocket updates); loading skeleton and error state once data is fetched.
 - Backend: enforce the same password and name rules (client-side only today; Neon Auth accepts any name).
 - Unbuilt linked pages: `/terms`, `/privacy`.
-- Sign out (must call `forgetSessionState()`); show an error when Google sign-in cannot start.
+- Show an error when Google sign-in cannot start.
 - Set `VITE_NEON_AUTH_URL` and `VITE_API_BASE_URL` in Vercel, then redeploy.
-- My Church needs the backend's membership migration applied to production and `neon deploy` (owner OK pending); until then the live API lacks these endpoints. Not yet tried in a real browser against a live backend.
+- My Church live API behavior still needs a signed-in browser check against production; backend notes say the membership migration was applied on 2026-10-19.
 - My Church: cover photo and verses are still sample (no API fields); invitation codes still "coming soon" (no backend support yet); confirm boxes are the browser's, replace in the redesign.
 - First browser-level check (screenshot + axe); so far only jsdom tests, build and typecheck.
 
