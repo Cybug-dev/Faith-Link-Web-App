@@ -17,7 +17,9 @@ export type LessonSummary = {
 
 export type LessonSection = { id: string; title: string; body: string; scriptureReferences: string[]; orderIndex: number }
 export type LessonDetail = {
-  lesson: Pick<LessonSummary, 'id' | 'title' | 'summary' | 'category' | 'series' | 'topic' | 'coverImageUrl' | 'scope' | 'churchId'>
+  lesson: Pick<LessonSummary, 'id' | 'title' | 'summary' | 'category' | 'series' | 'topic' | 'coverImageUrl' | 'scope' | 'churchId'> & {
+    churchName?: string | null; publisherName?: string | null
+  }
   revision: { id: string; number: number; sections: LessonSection[] }
   progress: { sectionId: string | null; completedAt: string | null } | null
   quiz: { id: string; churchId: string } | null

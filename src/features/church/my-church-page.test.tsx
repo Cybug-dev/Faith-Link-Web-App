@@ -28,8 +28,18 @@ vi.mock('./church-api', async (importOriginal) => {
   }
 })
 
+vi.mock('./church-lesson-api', () => {
+  const fn = () => vi.fn<(...args: unknown[]) => Promise<unknown>>()
+  return { churchLessonApi: {
+    list: fn(), detail: fn(), create: fn(), update: fn(), importDocument: fn(),
+    documents: fn(), download: fn(),
+  } }
+})
+
 const { churchApi } = await import('./church-api')
 const api = vi.mocked(churchApi)
+const { churchLessonApi } = await import('./church-lesson-api')
+const lessonApi = vi.mocked(churchLessonApi)
 
 const ME = 'user-me'
 const PORTAL = '/church/church-1'
@@ -96,6 +106,8 @@ describe('My Church page', () => {
   beforeEach(() => {
     fakeSession.signIn()
     api.listChurches.mockResolvedValue(NO_CHURCHES)
+    lessonApi.list.mockResolvedValue({ lessons: [] })
+    lessonApi.documents.mockResolvedValue({ documents: [] })
     vi.spyOn(window, 'confirm').mockReturnValue(true)
   })
   afterEach(() => vi.clearAllMocks())
@@ -160,6 +172,44 @@ describe('My Church page', () => {
     expect(screen.queryByRole('button', { name: 'Church Settings' })).not.toBeInTheDocument()
     expect(list.queryByRole('combobox')).not.toBeInTheDocument()
     expect(list.queryByRole('button', { name: /Remove/ })).not.toBeInTheDocument()
+  })
+
+  it('shows published church lessons to members without authoring controls', async () => {
+    signInAs('member')
+    lessonApi.list.mockResolvedValue({ lessons: [{ id: 'lesson-1', title: 'Walking in faith', slug: 'walking-in-faith',
+      summary: 'A church teaching', status: 'published', isCompleted: false }] })
+    const { user } = renderRoute(PORTAL)
+    const tabs = within(await screen.findByRole('navigation', { name: 'Church sections' }, LAZY_ROUTE))
+    await user.click(tabs.getByRole('button', { name: 'Bible Lessons' }))
+    expect(await screen.findByText('Walking in faith')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Read Walking in faith' })).toHaveAttribute('href', '/lessons/lesson-1')
+    expect(screen.queryByRole('button', { name: 'Create lesson' })).not.toBeInTheDocument()
+    expect(lessonApi.list).toHaveBeenCalledWith(CHURCH.id)
+  })
+
+  it('lets an admin create a draft and gives a clear import error', async () => {
+    signInAs('admin')
+    lessonApi.create.mockResolvedValue({ lesson: { id: 'lesson-new', title: 'New faith lesson', slug: 'new-faith-lesson',
+      summary: '', status: 'draft', isCompleted: false } })
+    lessonApi.update.mockResolvedValue({ lesson: { id: 'lesson-new', title: 'New faith lesson', slug: 'new-faith-lesson',
+      summary: '', status: 'draft', isCompleted: false } })
+    lessonApi.detail.mockResolvedValue({ lesson: { id: 'lesson-new', title: 'New faith lesson', slug: 'new-faith-lesson',
+      summary: '', status: 'draft', isCompleted: false }, draftRevision: { id: 'revision-1', number: 1,
+      title: 'New faith lesson', summary: '', sections: [] }, publishedRevision: null })
+    const { user } = renderRoute(PORTAL)
+    const tabs = within(await screen.findByRole('navigation', { name: 'Church sections' }, LAZY_ROUTE))
+    await user.click(tabs.getByRole('button', { name: 'Bible Lessons' }))
+    await user.click(await screen.findByRole('button', { name: 'Create lesson' }))
+    await user.type(screen.getByLabelText('Lesson title'), 'New faith lesson')
+    await user.click(screen.getByRole('button', { name: 'Save draft' }))
+    await waitFor(() => expect(lessonApi.create).toHaveBeenCalledWith(CHURCH.id, 'New faith lesson', 'new-faith-lesson', '', []))
+    lessonApi.importDocument.mockRejectedValue(new ApiError(400, undefined, 'No readable text found. This may be a scanned document.'))
+    await user.upload(screen.getByLabelText('Import PDF or DOCX'), new File(['%PDF-1.4'], 'scan.pdf', { type: 'application/pdf' }))
+    expect(await screen.findByText(/No readable text found/)).toBeInTheDocument()
+    expect(screen.getByDisplayValue('New faith lesson')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Add section' }))
+    await user.type(screen.getByLabelText('KJV references (comma separated)'), 'Psalm 1:1, John 3:16')
+    expect(screen.getByLabelText('KJV references (comma separated)')).toHaveValue('Psalm 1:1, John 3:16')
   })
 
   it('lets a pastor only move people between member and leader', async () => {

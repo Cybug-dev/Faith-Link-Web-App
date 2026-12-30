@@ -5,11 +5,12 @@ import { Button } from '@/components/ui/button'
 import type { Church } from './church-types'
 import './church-header.scss'
 
-export type ChurchTab = 'overview' | 'members'
+export type ChurchTab = 'overview' | 'members' | 'lessons'
 
 const TABS: readonly { label: string; tab?: ChurchTab }[] = [
   { label: 'Overview', tab: 'overview' },
   { label: 'Members', tab: 'members' },
+  { label: 'Bible Lessons', tab: 'lessons' },
   { label: 'Announcements' },
   { label: 'Events' },
   { label: 'Resources' },
@@ -76,9 +77,9 @@ export function ChurchHeader({ church, activeTab, onTabChange, onOpenSettings, o
           {TABS.map(({ label, tab }) => (
             <li key={label}>
               {tab === activeTab ? (
-                <span aria-current="page" className="church-tab church-tab-current">
+                <button type="button" aria-current="page" className="church-tab church-tab-current" onClick={() => onTabChange(tab)}>
                   {label}
-                </span>
+                </button>
               ) : (
                 <button
                   type="button"

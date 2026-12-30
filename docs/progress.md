@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-30: Church lesson publishing implementation approved by owner. File accounting (12): edit `docs/progress.md`, `docs/ui/ui-registry.md`, `src/features/church/church-header.tsx`, `src/features/church/church-workspace.tsx`, `src/features/church/my-church-page.test.tsx`, `src/features/lessons/learning-api.ts`, `src/features/lessons/lesson-reader-page.tsx`, `src/features/lessons/lessons-page.test.tsx`, `src/lib/api-client.ts`; create `src/features/church/church-lesson-api.ts`, `src/features/church/church-lessons.tsx`, `src/features/church/church-lesson-editor.tsx`. Added a Church Portal Bible Lessons tab with member list and manager draft authoring, PDF/DOCX import/review, section editing/reordering, preview, publish and archive. Reuses the shared reader with church/publisher identity; backend owns access checks. Verified: 21 focused church/reader tests, targeted lint, TypeScript and production build passed. Browser visual inspection was unavailable. Production remains unchanged; development backend migration/storage are required for live use.
+
 Single record for approved plans, current state, completed work, next steps, and open questions. Keep entries concise. Record approved plans here before implementation, then summarize the outcome under **Done**; do not maintain a separate working log.
 
 UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`](ui/ui-registry.md); don't duplicate it here.
@@ -141,7 +143,7 @@ UI inventory (tokens, components, screens, drops) lives in [`ui/ui-registry.md`]
 
 ## Next
 
-- Production learning release: production `neondb` lacks lesson revision/progress and quiz snapshot tables. Review and apply the required migration, deploy the matching Neon API, verify hosted Auth/API environment variables, then test the full signed-in lesson flow. Pushing Git main does not perform these steps.
+- Church publishing release: review and apply migration 0004 on production, provision private document storage with backend-only credentials, deploy matching API/frontend, and test a signed-in pastor-to-member journey. None of this deployment was part of the development implementation.
 - Backend logout revocation: previously issued JWTs remain accepted for about 15 minutes after Neon Auth sign-out; design server-side validation and test replay rejection before claiming immediate token invalidation.
 
 - Verify the selected fallback frontend origin in backend CORS and Neon Auth settings before relying on API requests or sign-in on a new port; these settings were intentionally not changed in the frontend-only fallback task.

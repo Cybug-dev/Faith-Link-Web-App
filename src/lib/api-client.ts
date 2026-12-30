@@ -46,11 +46,12 @@ export async function apiRequest<T>(path: string, { method = 'GET', body, query,
   }
   if (!token?.trim()) throw new ApiError(401, 'SESSION_REQUIRED', 'Please sign in again to continue.')
   const headers: Record<string, string> = { Authorization: `Bearer ${token}` }
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (body !== undefined && !(body instanceof FormData)) headers['Content-Type'] = 'application/json'
 
   let response: Response
   try {
-    response = await fetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal })
+    response = await fetch(url, { method, headers,
+      body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body), signal })
   } catch (error) {
     if (signal?.aborted) throw error
     throw new ApiError(0, 'NETWORK', 'Can’t reach FaithLink. Check your connection and try again.')

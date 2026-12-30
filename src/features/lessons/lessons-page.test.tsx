@@ -15,7 +15,7 @@ const lesson: LessonSummary = {
   revisionId: '23a6e499-7331-4715-a003-8645cde991af', revisionNumber: 1, completedAt: null,
 }
 const detail: LessonDetail = {
-  lesson, revision: { id: lesson.revisionId, number: 1, sections: [
+  lesson: { ...lesson, churchName: 'Grace Chapel', publisherName: 'Pastor Ada' }, revision: { id: lesson.revisionId, number: 1, sections: [
     { id: 'f5eed70e-3821-4961-a802-a1c484a8aa0f', title: 'Begin', body: 'First paragraph', scriptureReferences: ['Psalm 1:1 (KJV)'], orderIndex: 0 },
     { id: '1375702c-ea5c-436c-b21c-b36c4fa003db', title: 'Continue', body: 'Second paragraph', scriptureReferences: [], orderIndex: 1 },
   ] }, progress: { sectionId: '1375702c-ea5c-436c-b21c-b36c4fa003db', completedAt: null },
@@ -55,6 +55,7 @@ describe('real Bible lessons', () => {
   it('resumes the saved section, completes once, and links to its real quiz', async () => {
     const { user } = renderRoute(`/lessons/${lesson.id}`)
     expect(await screen.findByRole('heading', { name: 'Continue' }, LAZY_ROUTE)).toBeInTheDocument()
+    expect(screen.getByText(/Grace Chapel · Published by Pastor Ada · Revision 1/)).toBeInTheDocument()
     expect(screen.getByText('Section 2 of 2')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Complete lesson' }))
     expect(await screen.findByRole('button', { name: 'Completed' })).toBeDisabled()

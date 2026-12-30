@@ -66,7 +66,9 @@ function LessonReader({ lessonId }: { lessonId: string }) {
       <div role="alert"><p>{error}</p><Button variant="soft" onClick={() => { setLoading(true); setError(null); setReload((value) => value + 1) }}>Try again</Button></div> :
       !detail || !section ? <output>This lesson has no readable sections yet.</output> : <>
         <header className="lesson-reader-head">
-          <p>{detail.lesson.scope === 'global' ? 'FaithLink lesson' : 'Church lesson'} · Revision {detail.revision.number}</p>
+          <p>{detail.lesson.scope === 'global' ? 'FaithLink lesson' : detail.lesson.churchName ?? 'Church lesson'}
+            {detail.lesson.scope === 'church' && detail.lesson.publisherName ? ` · Published by ${detail.lesson.publisherName}` : ''}
+            {' · '}Revision {detail.revision.number}</p>
           <h1>{detail.lesson.title}</h1>
           {detail.lesson.summary && <p>{detail.lesson.summary}</p>}
         </header>

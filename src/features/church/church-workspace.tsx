@@ -7,6 +7,7 @@ import { churchApi } from './church-api'
 import { toDisplayChurch } from './church-display'
 import { ChurchHeader, type ChurchTab } from './church-header'
 import { ChurchLeaders } from './church-leaders'
+import { ChurchLessons } from './church-lessons'
 import { ChurchMembers } from './church-members'
 import { ChurchMoreActions } from './church-more-actions'
 import { ChurchSettingsForm } from './church-settings-form'
@@ -124,6 +125,8 @@ export function ChurchWorkspace({ churchId, myUserId, onMembershipChange, onBack
           <AboutChurch church={display} />
           <ChurchLeaders leaders={display.leaders} onViewAll={() => setTab('members')} />
         </>
+      ) : tab === 'lessons' ? (
+        <ChurchLessons key={churchId} churchId={churchId} canManage={viewer.permissions.includes('lessons.manage')} />
       ) : (
         <ChurchMembers church={church} viewer={viewer} myUserId={myUserId} list={memberList} action={action} onChanged={refresh} />
       )}
